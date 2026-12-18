@@ -3,7 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ting-Yi Lin — NCUE EE</title>
+  <title>Tingyi Lin (林庭毅) — Speech Emotion Recognition · Mamba · Edge AI</title>
+  <meta name="description" content="Tingyi Lin (林庭毅), M.S. student in Electrical Engineering at NCUE, Taiwan. Speech+text emotion recognition with Mamba state space models; first-author paper under review. Open to ML internships and 研發替代役 (R&D alternative service) roles from late 2027.">
+  <meta name="author" content="Tingyi Lin">
+  <link rel="canonical" href="https://brian10420.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Tingyi Lin (林庭毅) — Speech Emotion Recognition · Mamba · Edge AI">
+  <meta property="og:description" content="M.S. student in EE at NCUE. Speech+text emotion recognition with Mamba SSMs; first-author paper under review (arXiv:2609.05755).">
+  <meta property="og:url" content="https://brian10420.github.io/">
+  <meta property="og:image" content="https://brian10420.github.io/photo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a56db'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3ETL%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Tingyi Lin",
+    "alternateName": ["林庭毅"],
+    "url": "https://brian10420.github.io/",
+    "image": "https://brian10420.github.io/photo.jpg",
+    "email": "mailto:brian104120@gmail.com",
+    "jobTitle": "M.S. Student, Electrical Engineering",
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "National Changhua University of Education"},
+    "knowsAbout": ["Speech emotion recognition", "State space models", "Mamba", "Multimodal fusion", "Edge AI"],
+    "sameAs": [
+      "https://github.com/brian10420",
+      "https://orcid.org/0009-0001-2241-6221",
+      "https://scholar.google.com/citations?user=rAffM4EAAAAJ",
+      "https://www.linkedin.com/in/tingyi-lin-ncue/"
+    ]
+  }
+  </script>
+  <script>
+    // Theme before first paint: saved choice, else the system preference.
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
@@ -20,6 +60,8 @@
       --muted:    #6b7280;
       --light:    #f3f4f6;
       --nav-bg:   rgba(255,255,255,0.95);
+      --tag-bg:   #eff6ff;
+      --tag-bd:   #bfdbfe;
     }
 
     html[data-theme="dark"] {
@@ -31,18 +73,20 @@
       --accent-h: #6aa3f5;
       --green:    #34d399;
       --text:     #e2e8f0;
-      --muted:    #64748b;
+      --muted:    #8b98ad;
       --light:    #161b27;
       --nav-bg:   rgba(15,17,23,0.95);
+      --tag-bg:   rgba(77,142,240,0.1);
+      --tag-bd:   rgba(77,142,240,0.3);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
       font-size: 14px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -50,6 +94,10 @@
 
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .skip { position: absolute; left: -999px; top: 0; background: var(--bg); padding: 0.5rem 1rem; z-index: 200; }
+    .skip:focus { left: 0.5rem; }
 
     /* ── Nav ── */
     nav {
@@ -60,7 +108,6 @@
       border-bottom: 1px solid var(--border);
       z-index: 100;
     }
-
     .nav-inner {
       max-width: 900px;
       margin: 0 auto;
@@ -70,435 +117,237 @@
       justify-content: space-between;
       align-items: center;
     }
+    .nav-name { font-size: 0.875rem; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+    .nav-right { display: flex; align-items: center; }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+    .nav-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
 
-    .nav-name {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 400;
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-    /* ── Main layout ── */
-    .page {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem 4rem;
-    }
+    /* ── Layout ── */
+    .page { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
 
     /* ── Profile ── */
-    #profile {
-      padding: 3.5rem 0 3rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .profile-grid {
-      display: grid;
-      grid-template-columns: 130px 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
+    #profile { padding: 3.5rem 0 3rem; border-bottom: 1px solid var(--border); }
+    .profile-grid { display: grid; grid-template-columns: 130px 1fr; gap: 2.5rem; align-items: start; }
     .profile-photo {
-      width: 130px;
-      height: 160px;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 4px;
-      border: 1px solid var(--border2);
-      display: block;
+      width: 130px; height: 160px; object-fit: cover; object-position: center top;
+      border-radius: 4px; border: 1px solid var(--border2); display: block;
     }
-
-    .profile-photo-placeholder {
-      width: 130px;
-      height: 160px;
-      border-radius: 4px;
-      background: var(--surface);
-      border: 1px dashed var(--border2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.72rem;
-    }
-
     .profile-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--text);
-      margin-bottom: 0.2rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
+      color: var(--text); margin-bottom: 0.2rem;
     }
-
     .profile-name-zh {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.2rem;
-      color: var(--muted);
-      margin-left: 0.5rem;
+      font-family: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+      font-weight: 400; font-size: 1.2rem; color: var(--muted); margin-left: 0.5rem;
     }
-
-    .profile-role {
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin: 0.4rem 0 1rem;
-      line-height: 1.5;
-    }
-
-    .profile-bio {
-      font-size: 0.88rem;
-      color: var(--text);
-      line-height: 1.75;
-      margin-bottom: 1.2rem;
-      max-width: 580px;
-    }
-
+    .profile-role { font-size: 0.83rem; color: var(--muted); margin: 0.4rem 0 1rem; line-height: 1.5; }
+    .profile-bio { font-size: 0.88rem; line-height: 1.75; margin-bottom: 0.9rem; max-width: 600px; }
     .profile-bio strong { font-weight: 600; }
-
+    .open-to {
+      font-size: 0.82rem; color: var(--green); margin-bottom: 1.2rem; max-width: 600px;
+      padding: 0.45rem 0.75rem; border-left: 3px solid var(--green); background: var(--surface); border-radius: 0 3px 3px 0;
+    }
     .profile-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
     .link-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.76rem;
-      padding: 0.28rem 0.75rem;
-      border-radius: 3px;
-      border: 1px solid var(--border2);
-      color: var(--muted);
-      text-decoration: none;
-      background: var(--bg);
-      transition: border-color 0.15s, color 0.15s;
-      font-weight: 400;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.76rem; padding: 0.28rem 0.75rem; border-radius: 3px;
+      border: 1px solid var(--border2); color: var(--muted); background: var(--bg);
+      text-decoration: none; transition: border-color 0.15s, color 0.15s;
     }
-    .link-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      text-decoration: none;
-    }
+    .link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
-    /* ── Section ── */
-    .section {
-      padding: 2.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
+    /* ── Sections ── */
+    .section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
     .section:last-child { border-bottom: none; }
-
-    .sec-head {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
+    .sec-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
     .sec-title {
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      white-space: nowrap;
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted); white-space: nowrap;
     }
-
-    .sec-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .sec-line { flex: 1; height: 1px; background: var(--border); }
 
     /* ── News ── */
     .news-row {
-      display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: 1rem;
-      padding: 0.5rem 0;
-      font-size: 0.85rem;
-      border-bottom: 1px solid var(--light);
+      display: grid; grid-template-columns: 80px 1fr; gap: 1rem; padding: 0.5rem 0;
+      font-size: 0.85rem; border-bottom: 1px solid var(--light);
     }
     .news-row:last-child { border-bottom: none; }
     .news-date { color: var(--muted); font-size: 0.78rem; padding-top: 0.05rem; }
     .news-row strong { color: var(--accent); font-weight: 500; }
 
-    /* ── Research interests ── */
+    /* ── Interests ── */
     .interests { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .int-tag {
-      font-size: 0.77rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 3px;
-      background: #eff6ff;
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
-      font-weight: 400;
+      font-size: 0.77rem; padding: 0.3rem 0.75rem; border-radius: 3px;
+      background: var(--tag-bg); color: var(--accent); border: 1px solid var(--tag-bd);
     }
 
-    /* ── Publication ── */
+    /* ── Publications ── */
     .pub-box {
-      border: 1px solid var(--border2);
-      border-left: 3px solid var(--accent);
-      border-radius: 4px;
-      padding: 1.3rem 1.5rem;
-      background: var(--bg);
+      border: 1px solid var(--border2); border-left: 3px solid var(--accent); border-radius: 4px;
+      padding: 1.3rem 1.5rem; background: var(--bg); margin-bottom: 1rem;
     }
-
-    .pub-title-text {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.5;
-      margin-bottom: 0.4rem;
-    }
-
-    .pub-authors {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
+    .pub-box.minor { border-left-color: var(--border2); }
+    .pub-title-text { font-size: 0.95rem; font-weight: 600; line-height: 1.5; margin-bottom: 0.4rem; }
+    .pub-authors { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
     .pub-authors .me {
-      color: var(--text);
-      font-weight: 500;
-      text-decoration: underline;
-      text-decoration-style: dotted;
-      text-underline-offset: 2px;
+      color: var(--text); font-weight: 500;
+      text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px;
     }
-
-    .pub-venue {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-style: italic;
-      margin-bottom: 0.8rem;
-    }
-
+    .pub-venue { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-bottom: 0.8rem; }
+    .pub-note { font-size: 0.82rem; line-height: 1.65; margin-bottom: 0.9rem; max-width: 640px; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-
+    .badge-row:last-child { margin-bottom: 0; }
     .badge {
-      font-size: 0.7rem;
-      padding: 0.18rem 0.6rem;
-      border-radius: 3px;
-      border: 1px solid;
-      text-decoration: none;
-      font-weight: 500;
+      font-size: 0.7rem; padding: 0.18rem 0.6rem; border-radius: 3px; border: 1px solid;
+      text-decoration: none; font-weight: 500;
     }
-    .b-blue  { color: var(--accent);   border-color: #93c5fd; background: #eff6ff; }
-    .b-green { color: var(--green);    border-color: #6ee7b7; background: #f0fdf4; }
-    .b-gray  { color: var(--muted);    border-color: var(--border2); background: var(--surface); }
+    a.badge:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+    .b-blue  { color: var(--accent); border-color: #93c5fd; background: #eff6ff; }
+    .b-green { color: var(--green);  border-color: #6ee7b7; background: #f0fdf4; }
+    .b-amber { color: #92400e;       border-color: #fcd34d; background: #fffbeb; }
+    .b-gray  { color: var(--muted);  border-color: var(--border2); background: var(--surface); }
+    html[data-theme="dark"] .b-blue  { background: rgba(77,142,240,0.1); }
+    html[data-theme="dark"] .b-green { background: rgba(52,211,153,0.1); }
+    html[data-theme="dark"] .b-amber { background: rgba(252,211,77,0.08); color: #fcd34d; border-color: rgba(252,211,77,0.4); }
 
     .pub-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+      padding-top: 0.8rem; border-top: 1px solid var(--border);
     }
+    .stat { text-align: center; padding: 0.5rem 0.25rem; background: var(--surface); border-radius: 3px; border: 1px solid var(--border); }
+    .stat-val { font-size: 1rem; font-weight: 600; color: var(--accent); display: block; letter-spacing: -0.02em; }
+    .stat-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .stat {
-      text-align: center;
-      padding: 0.5rem 0.25rem;
-      background: var(--surface);
-      border-radius: 3px;
-      border: 1px solid var(--border);
+    /* ── Rows (experience, projects, education) ── */
+    .row {
+      display: grid; grid-template-columns: 1fr auto; gap: 1rem;
+      padding: 1.1rem 0; border-bottom: 1px solid var(--border); align-items: start;
     }
-
-    .stat-val {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--accent);
-      display: block;
-      letter-spacing: -0.02em;
-    }
-
-    .stat-lbl {
-      font-size: 0.65rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    /* ── Projects ── */
-    .proj-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem;
-      padding: 1.1rem 0;
-      border-bottom: 1px solid var(--border);
-      align-items: start;
-    }
-    .proj-row:last-child { border-bottom: none; }
-
-    .proj-name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-
-    .proj-desc {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 0.45rem;
-      max-width: 600px;
-    }
-
-    .proj-metric {
-      font-size: 0.77rem;
-      color: var(--green);
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-
+    .row:last-child { border-bottom: none; }
+    .row-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.15rem; }
+    .row-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.45rem; }
+    .row-date { font-size: 0.76rem; color: var(--muted); white-space: nowrap; padding-top: 0.15rem; text-align: right; }
+    .row-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.45rem; max-width: 640px; }
+    .row ul { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin: 0 0 0.45rem 1.1rem; max-width: 640px; }
+    .row ul li { margin-bottom: 0.15rem; }
+    .metric { font-size: 0.77rem; color: var(--green); font-weight: 500; margin-bottom: 0.5rem; }
     .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-
     .sm-tag {
-      font-size: 0.7rem;
-      padding: 0.18rem 0.55rem;
-      border-radius: 3px;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border2);
+      font-size: 0.7rem; padding: 0.18rem 0.55rem; border-radius: 3px;
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border2);
     }
-
     .gh-link {
-      font-size: 0.74rem;
-      padding: 0.3rem 0.75rem;
-      border: 1px solid var(--border2);
-      border-radius: 3px;
-      color: var(--muted);
-      white-space: nowrap;
-      text-decoration: none;
-      transition: border-color 0.15s, color 0.15s;
-      align-self: flex-start;
-      margin-top: 0.1rem;
+      display: inline-block; font-size: 0.74rem; padding: 0.3rem 0.75rem; margin: 0 0 0.3rem 0.3rem;
+      border: 1px solid var(--border2); border-radius: 3px; color: var(--muted);
+      white-space: nowrap; text-decoration: none; transition: border-color 0.15s, color 0.15s;
     }
     .gh-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .links-col { display: flex; flex-direction: column; align-items: flex-end; }
+    .private { font-size: 0.72rem; color: var(--muted); white-space: nowrap; font-style: italic; }
 
     /* ── Skills ── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill-group h3 {
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 0.55rem;
     }
 
-    .skill-group h4 {
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 0.55rem;
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 2rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
+
+    /* ── Reveal (only when JS runs, so content never stays hidden) ── */
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    /* ── Footer ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 2rem;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    /* ── Reveal ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .profile-grid { grid-template-columns: 1fr; }
-      .pub-stats { grid-template-columns: repeat(2, 1fr); }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .proj-row { grid-template-columns: 1fr; }
-      .nav-links { gap: 1.2rem; }
-    }
-    /* ── Dark mode transition ── */
-    body, nav, .pub-box, .stat, .link-chip, .sm-tag, .int-tag, .gh-link {
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
-    }
-
-    /* ── Theme toggle button ── */
+    .aial { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.3em; }
+    .lab-link { white-space: nowrap; font-weight: 500; }
+    .link-chip .aial { width: 1.2em; height: 1.2em; margin-right: 0.1em; }
     #theme-toggle {
-      background: none;
-      border: 1px solid var(--border2);
-      border-radius: 3px;
-      padding: 0.25rem 0.55rem;
-      cursor: pointer;
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1;
-      transition: border-color 0.15s, color 0.15s;
-      margin-left: 1rem;
+      background: none; border: 1px solid var(--border2); border-radius: 3px;
+      padding: 0.25rem 0.55rem; cursor: pointer; font-size: 0.9rem; color: var(--muted);
+      line-height: 1; transition: border-color 0.15s, color 0.15s; margin-left: 1rem;
     }
     #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* dark mode badge adjustments */
-    html[data-theme="dark"] .b-blue  { background: rgba(77,142,240,0.1); }
-    html[data-theme="dark"] .b-green { background: rgba(52,211,153,0.1); }
-    html[data-theme="dark"] .b-gray  { background: var(--surface); }
-    html[data-theme="dark"] .int-tag { background: rgba(77,142,240,0.1); border-color: rgba(77,142,240,0.3); }
+    body, nav, .pub-box, .stat, .link-chip, .sm-tag, .int-tag, .gh-link { transition: background 0.2s, border-color 0.2s, color 0.2s; }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .profile-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .pub-stats { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .row { grid-template-columns: 1fr; }
+      .row-date, .links-col { text-align: left; align-items: flex-start; }
+      .gh-link { margin: 0 0.3rem 0.3rem 0; }
+      .page, .nav-inner { padding-left: 1.2rem; padding-right: 1.2rem; }
+    }
   </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="aial-mark" viewBox="0 0 64 64">
+    <!-- AIAL mark (NCUE AI Application Laboratory): triangle pulse = A, impulse = i -->
+    <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 50H9.5L20.5 14L31.5 50H60"/><path d="M44 50V29"/>
+    </g>
+    <circle cx="44" cy="17.5" r="5.5" fill="currentColor"/>
+  </symbol>
+</svg>
 
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
-    <span class="nav-name">Ting-Yi Lin</span>
-    <ul class="nav-links">
-      <li><a href="#news">News</a></li>
-      <li><a href="#publication">Publication</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">☀️</button>
+    <span class="nav-name">Tingyi Lin</span>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">☀️</button>
+    </div>
   </div>
 </nav>
 
-<div class="page">
+<main id="main" class="page">
 
   <!-- Profile -->
   <section id="profile">
     <div class="profile-grid">
-      <img src="photo.jpg" alt="Ting-Yi Lin" class="profile-photo"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="profile-photo-placeholder" style="display:none;">photo.jpg</div>
-
+      <img src="photo.jpg" alt="Portrait of Tingyi Lin" class="profile-photo" width="130" height="160">
       <div>
-        <h1 class="profile-name">
-          Ting-Yi Lin
-          <span class="profile-name-zh">林庭毅</span>
-        </h1>
+        <h1 class="profile-name">Tingyi Lin<span class="profile-name-zh" lang="zh-Hant">林庭毅</span></h1>
         <p class="profile-role">
           M.S. Student · Electrical Engineering ·
-          <a href="https://ncue-ee-aial.github.io/Artificial-Intelligence-Application-Laboratory-Website/" target="_blank">AI Application Lab</a>
-          · National Changhua University of Education
+          <a class="lab-link" href="https://ncue-ee-aial.github.io/" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg>AI Application Laboratory (AIAL)</a>
+          · National Changhua University of Education, Taiwan
         </p>
         <p class="profile-bio">
-          I am a first-year M.S. student advised by Prof. Wen-Ran Yang.
-          My research focuses on <strong>affective computing</strong> and
-          <strong>long-context state space models (Mamba/SSM)</strong>
-          for multimodal emotion recognition, with emphasis on real-time,
-          privacy-preserving edge deployment.
-          I have published at IET ICETA 2024 (cited) and hold an active
-          NSTC grant proposal for my current thesis.
+          I am a second-year M.S. student advised by Prof. Wen-Ren Yang. My thesis treats emotion as a
+          <strong>distribution</strong> rather than a single label: a bidirectional <strong>Mamba</strong> speech+text model
+          that predicts a joint valence–arousal probability map. The first-author paper is
+          <strong>under review at Speech Communication</strong> (<a href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv:2609.05755</a>).
+          I care about rigorous evaluation — fixed splits, multiple seeds, confidence intervals.
+          I also work on <strong>edge AI</strong> (NPU INT8 deployment, ongoing research), build LLM applications and AI agent tooling,
+          and administer our lab's multi-user GPU server. My B.S. focused on signals, systems and communications.
         </p>
+        <p class="open-to">Open to ML / AI engineering internships now, and to 研發替代役 (R&amp;D alternative service) positions after graduating in September 2027.</p>
         <div class="profile-links">
           <a class="link-chip" href="mailto:brian104120@gmail.com">✉ brian104120@gmail.com</a>
-          <a class="link-chip" href="https://github.com/brian10420" target="_blank">⌥ GitHub</a>
-          <a class="link-chip" href="https://scholar.google.com/citations?user=rAffM4EAAAAJ" target="_blank">◎ Google Scholar</a>
-          <a class="link-chip" href="https://ncue-ee-aial.github.io/Artificial-Intelligence-Application-Laboratory-Website/" target="_blank">⬡ AI App Lab</a>
+          <a class="link-chip" href="Tingyi_Lin_CV.pdf" target="_blank" rel="noopener">⤓ CV (PDF)</a>
+          <a class="link-chip" href="https://github.com/brian10420" target="_blank" rel="noopener">⌥ GitHub</a>
+          <a class="link-chip" href="https://scholar.google.com/citations?user=rAffM4EAAAAJ" target="_blank" rel="noopener">◎ Google Scholar</a>
+          <a class="link-chip" href="https://orcid.org/0009-0001-2241-6221" target="_blank" rel="noopener">ⓘ ORCID</a>
+          <a class="link-chip" href="https://www.linkedin.com/in/tingyi-lin-ncue/" target="_blank" rel="noopener">in LinkedIn</a>
+          <a class="link-chip" href="https://ncue-ee-aial.github.io/people/#brian-lin" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg>Lab profile</a>
         </div>
       </div>
     </div>
@@ -506,18 +355,30 @@
 
   <!-- News -->
   <section id="news" class="section reveal">
-    <div class="sec-head"><span class="sec-title">News</span><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title">News</h2><div class="sec-line"></div></div>
+    <div class="news-row">
+      <span class="news-date">Dec 2026</span>
+      <span>Two student teams I coached won <strong>first and second place</strong> in NCUE's AI project contest (<a href="https://ncue-ee-aial.github.io/news/2026-12-12-ai-course-contest/" target="_blank" rel="noopener">lab news</a>).</span>
+    </div>
+    <div class="news-row">
+      <span class="news-date">Sep 2026</span>
+      <span>First-author preprint <strong>“Emotion as a Distribution”</strong> on arXiv; under review at Speech Communication.</span>
+    </div>
+    <div class="news-row">
+      <span class="news-date">Sep 2026</span>
+      <span>Became administrator of the lab's multi-user GPU server, now being rebuilt as code.</span>
+    </div>
+    <div class="news-row">
+      <span class="news-date">Aug 2026</span>
+      <span>Started <strong>research-kernel</strong> (now <strong>research-master</strong>), an open-source multi-agent research framework for Claude Code.</span>
+    </div>
+    <div class="news-row">
+      <span class="news-date">Apr 2026</span>
+      <span>Co-authored preprint <strong>SignDATA</strong>, a data pipeline for sign language translation.</span>
+    </div>
     <div class="news-row">
       <span class="news-date">Sep 2025</span>
-      <span>Started M.S. program at NCUE — AI Application Lab.</span>
-    </div>
-    <div class="news-row">
-      <span class="news-date">2025</span>
-      <span><strong>NSTC grant submitted</strong> — Echo Mind System (multimodal emotion recognition).</span>
-    </div>
-    <div class="news-row">
-      <span class="news-date">Oct 2024</span>
-      <span>Paper accepted and published at <strong>IET ICETA 2024</strong>. Cited by 1.</span>
+      <span>Started the M.S. program at NCUE and joined the MOE Intelligent Chip Course Program as a research assistant.</span>
     </div>
     <div class="news-row">
       <span class="news-date">Jul 2025</span>
@@ -525,140 +386,271 @@
     </div>
   </section>
 
-  <!-- Research -->
+  <!-- Research interests -->
   <section id="research" class="section reveal">
-    <div class="sec-head"><span class="sec-title">Research Interests</span><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title">Research Interests</h2><div class="sec-line"></div></div>
     <div class="interests">
-      <span class="int-tag">Affective Computing</span>
-      <span class="int-tag">State Space Models (Mamba/SSM)</span>
-      <span class="int-tag">Multimodal Fusion</span>
+      <span class="int-tag">Speech Emotion Recognition</span>
+      <span class="int-tag">State Space Models (Mamba)</span>
+      <span class="int-tag">Multimodal Fusion (Speech + Text)</span>
       <span class="int-tag">Speech &amp; Language Processing</span>
-      <span class="int-tag">Computer Vision</span>
-      <span class="int-tag">Edge AI</span>
-      <span class="int-tag">Deep Learning</span>
+      <span class="int-tag">LLM Applications &amp; Agents</span>
+      <span class="int-tag">Edge AI (NPU INT8)</span>
     </div>
   </section>
 
-  <!-- Publication -->
-  <section id="publication" class="section reveal">
-    <div class="sec-head"><span class="sec-title">Publication</span><div class="sec-line"></div></div>
-    <div class="pub-box">
-      <p class="pub-title-text">Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition</p>
-      <p class="pub-authors">
-        K.W. Chen, <span class="me">T.Y. Lin</span>, W.R. Yang, A. Kesarwani, R. Singh
-      </p>
-      <p class="pub-venue">
-        IET Conference Proceedings CP893 (ICETA 2024) · Vol. 2024, No. 22, pp. 11–12
-      </p>
+  <!-- Publications -->
+  <section id="publications" class="section reveal">
+    <div class="sec-head"><h2 class="sec-title">Publications &amp; Preprints</h2><div class="sec-line"></div></div>
+
+    <article class="pub-box">
+      <p class="pub-title-text">Emotion as a Distribution: Joint Valence–Arousal Probability Learning for Speaker-Independent Multimodal Emotion Recognition</p>
+      <p class="pub-authors"><span class="me">T. Lin</span>, W.-R. Yang, K. Chen</p>
+      <p class="pub-venue">Under review, Speech Communication · 2026</p>
+      <p class="pub-note">A bidirectional Mamba speech+text model with a joint 9×9 valence–arousal probability head (16.9M parameters),
+        evaluated speaker-independently on IEMOCAP (leave-one-session-out, 3 seeds) with a cross-corpus test on MSP-IMPROV.</p>
       <div class="badge-row">
+        <span class="badge b-amber">Under review</span>
+        <span class="badge b-blue">First author</span>
+        <a class="badge b-gray" href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv ↗</a>
+        <a class="badge b-gray" href="https://github.com/brian10420/EchoMind-Mamba-VA-SER" target="_blank" rel="noopener">Code (MIT) ↗</a>
+        <a class="badge b-gray" href="https://doi.org/10.5281/zenodo.21904810" target="_blank" rel="noopener">Zenodo ↗</a>
+      </div>
+      <div class="pub-stats">
+        <div class="stat"><span class="stat-val">73.0 ± 0.3%</span><span class="stat-lbl">UA (IEMOCAP)</span></div>
+        <div class="stat"><span class="stat-val">+3.0 pts</span><span class="stat-lbl">vs. Transformer*</span></div>
+        <div class="stat"><span class="stat-val">0.66 / 0.66</span><span class="stat-lbl">V / A CCC</span></div>
+        <div class="stat"><span class="stat-val">76.6%</span><span class="stat-lbl">w/ frozen WavLM</span></div>
+      </div>
+      <p class="pub-authors" style="margin-top:0.6rem;font-size:0.74rem;">* Transformer fusion baseline at matched depth and width; 95% CI [1.0, 4.7].</p>
+    </article>
+
+    <article class="pub-box minor">
+      <p class="pub-title-text">SignDATA: Data Pipeline for Sign Language Translation</p>
+      <p class="pub-authors">K. Chen, <span class="me">T. Lin</span></p>
+      <p class="pub-venue">Preprint · 2026</p>
+      <div class="badge-row">
+        <span class="badge b-gray">Preprint</span>
+        <a class="badge b-gray" href="https://arxiv.org/abs/2604.20357" target="_blank" rel="noopener">arXiv ↗</a>
+      </div>
+    </article>
+
+    <article class="pub-box minor">
+      <p class="pub-title-text">Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition</p>
+      <p class="pub-authors">K.W. Chen, <span class="me">T.Y. Lin</span>, W.R. Yang, A. Kesarwani, R. Singh</p>
+      <p class="pub-venue">IET Conference Proceedings (ICETA 2024), pp. 11–12</p>
+      <div class="badge-row">
+        <span class="badge b-green">Published</span>
         <span class="badge b-blue">ICETA 2024</span>
-        <span class="badge b-green">Cited by 1</span>
-        <a class="badge b-gray" href="https://doi.org/10.1049/icp.2024.4141" target="_blank">DOI ↗</a>
-        <a class="badge b-gray" href="https://scholar.google.com/citations?view_op=view_citation&user=rAffM4EAAAAJ&citation_for_view=rAffM4EAAAAJ:u5HHmVD_uO8C" target="_blank">Scholar ↗</a>
+        <a class="badge b-gray" href="https://doi.org/10.1049/icp.2024.4141" target="_blank" rel="noopener">DOI ↗</a>
+        <a class="badge b-gray" href="https://arxiv.org/abs/2601.06218" target="_blank" rel="noopener">arXiv ↗</a>
       </div>
       <div class="pub-stats">
         <div class="stat"><span class="stat-val">95.1%</span><span class="stat-lbl">Face Acc.</span></div>
-        <div class="stat"><span class="stat-val">95.7%</span><span class="stat-lbl">Face F1</span></div>
+        <div class="stat"><span class="stat-val">96.3%</span><span class="stat-lbl">Face F1</span></div>
         <div class="stat"><span class="stat-val">98.9%</span><span class="stat-lbl">Voice Acc.</span></div>
         <div class="stat"><span class="stat-val">3.46%</span><span class="stat-lbl">Voice EER</span></div>
       </div>
+    </article>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section reveal">
+    <div class="sec-head"><h2 class="sec-title">Experience</h2><div class="sec-line"></div></div>
+
+    <div class="row">
+      <div>
+        <p class="row-title">Research Assistant</p>
+        <p class="row-sub">MOE Intelligent Chip Course Program · EE Dept., NCUE</p>
+        <ul>
+          <li>Teaching assistant for AI courses, 3 semesters (graduate and undergraduate); built
+            <a href="https://ncue-ee-2026-ai-class.vercel.app" target="_blank" rel="noopener">AI Explorer</a> (a React teaching site) plus 4 hands-on lab modules.</li>
+          <li>NPU INT8 deployment on Grove Vision AI V2 (Himax WE2) — ongoing research; Arty A7-100 FPGA as a follow-up.</li>
+          <li>Coached 6 student teams in NCUE's AI self-directed project contest (spring 2026); 4 reached the finals, and two took <strong>first and second place</strong> school-wide (<a href="https://ncue-ee-aial.github.io/news/2026-12-12-ai-course-contest/" target="_blank" rel="noopener">lab news</a>).</li>
+        </ul>
+      </div>
+      <p class="row-date">Sep 2025 – Present<br>appointed through Jul 2027</p>
+    </div>
+
+    <div class="row">
+      <div>
+        <p class="row-title">Lab GPU Server Administrator</p>
+        <p class="row-sub">AI Application Laboratory (AIAL, E604), NCUE</p>
+        <ul>
+          <li>Building the multi-user GPU server as code with Ansible (14 roles): Slurm scheduling, per-user LiteLLM keys;
+            a clean VM rebuild passes 99 checks with 0 failures.</li>
+        </ul>
+      </div>
+      <p class="row-date">Sep 2026 – Present</p>
     </div>
   </section>
 
   <!-- Projects -->
   <section id="projects" class="section reveal">
-    <div class="sec-head"><span class="sec-title">Projects</span><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title">Projects</h2><div class="sec-line"></div></div>
 
-    <div class="proj-row">
+    <div class="row">
       <div>
-        <p class="proj-name">Echo Mind System with Arousal-Valence</p>
-        <p class="proj-desc">Real-time multimodal emotion recognition on Mamba (SSM/SSD), fusing speech and text. Designed for low-latency inference, long-term memory, and on-device privacy. Current M.S. thesis.</p>
-        <p class="proj-metric">IEMOCAP benchmark · NSTC grant submitted</p>
+        <p class="row-title">Echo Mind: Speech+Text Emotion Recognition <span style="font-weight:400;color:var(--muted)">(M.S. thesis)</span></p>
+        <p class="row-desc">Joint 9×9 valence–arousal probability head on a bidirectional Mamba model fusing speech and text.
+          Speaker-independent evaluation on IEMOCAP with 3 seeds and confidence intervals; cross-corpus test on MSP-IMPROV;
+          reproducible code released under MIT with a Zenodo archive.</p>
+        <p class="metric">UA 73.0 ± 0.3% · +3.0 pts over a Transformer baseline at matched depth/width · 16.9M params</p>
         <div class="tag-row">
-          <span class="sm-tag">Mamba/SSM</span><span class="sm-tag">PyTorch</span>
-          <span class="sm-tag">Multimodal</span><span class="sm-tag">Affective Computing</span>
+          <span class="sm-tag">Mamba</span><span class="sm-tag">WavLM</span><span class="sm-tag">PyTorch</span>
+          <span class="sm-tag">Multimodal Fusion</span>
         </div>
       </div>
-      <a class="gh-link" href="https://github.com/brian10420/Echo_mind_system-with-Arousal-Valence-base" target="_blank">GitHub ↗</a>
+      <div class="links-col">
+        <a class="gh-link" href="https://github.com/brian10420/EchoMind-Mamba-VA-SER" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="gh-link" href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv ↗</a>
+        <span class="row-date">Aug 2025 – Present</span>
+      </div>
     </div>
 
-    <div class="proj-row">
+    <div class="row">
       <div>
-        <p class="proj-name">Invigilation Using Lightweight Semantic Analysis</p>
-        <p class="proj-desc">Exam cheating detection via Swin-Transformer-Tiny-V2 pixel-level segmentation and ShuffleNet-V2 face identification. Edge-deployable at 28.9M total parameters.</p>
-        <p class="proj-metric">Seg. Acc. 92.74% · Face ID Acc. 98.6% · 28.9M params</p>
+        <p class="row-title">URDiary: Open-Source AI Diary Companion</p>
+        <p class="row-desc">Local-first desktop app and mobile PWA that works with Claude, OpenAI, Gemini, Grok or local LLMs, in Traditional
+          Chinese and English, with calendar and text-to-speech. Long-term memory uses SQLite FTS5/BM25 plus embedding search
+          and a user-consent ledger.</p>
+        <p class="metric">1,000+ automated tests (pytest, Vitest)</p>
         <div class="tag-row">
-          <span class="sm-tag">Swin-Transformer</span><span class="sm-tag">ShuffleNet</span>
-          <span class="sm-tag">Segmentation</span><span class="sm-tag">Edge AI</span>
+          <span class="sm-tag">FastAPI</span><span class="sm-tag">Electron</span><span class="sm-tag">SQLite</span>
+          <span class="sm-tag">LLM APIs</span><span class="sm-tag">RAG</span>
         </div>
       </div>
-      <a class="gh-link" href="https://github.com/NCUE-EE-AIAL/Invigilation-Using-Lightweight-Semantic-Analysis" target="_blank">GitHub ↗</a>
+      <div class="links-col">
+        <a class="gh-link" href="https://github.com/brian10420/URDiary" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="row-date">Feb 2025 – Present</span>
+      </div>
     </div>
 
-    <div class="proj-row">
+    <div class="row">
       <div>
-        <p class="proj-name">Google QUEST Q&amp;A Labeling Ensemble</p>
-        <p class="proj-desc">DeBERTa / RoBERTa + Mamba ensemble with custom post-processing: rank quantization for dense labels, zero-thresholding for sparse labels, champion-calibrated output distribution.</p>
-        <p class="proj-metric">Spearman 0.4884 — Gold medal level</p>
+        <p class="row-title">research-master: Multi-Agent Research Framework</p>
+        <p class="row-desc">An AI research team for Claude Code that will not let you cherry-pick your own results: 14 roles —
+          9 in-session skills and 5 isolated subagents, including a blind reviewer and a regression gate — bound by a short
+          shared constitution. MIT-licensed; used in my own research. Formerly research-kernel.</p>
         <div class="tag-row">
-          <span class="sm-tag">DeBERTa</span><span class="sm-tag">RoBERTa</span>
-          <span class="sm-tag">Mamba</span><span class="sm-tag">NLP</span><span class="sm-tag">Ensemble</span>
+          <span class="sm-tag">Claude Code</span><span class="sm-tag">AI Agents</span><span class="sm-tag">Python</span>
         </div>
       </div>
-      <a class="gh-link" href="https://github.com/brian10420/Google-Quest-QA-Ensemble" target="_blank">GitHub ↗</a>
+      <div class="links-col">
+        <a class="gh-link" href="https://github.com/brian10420/Research-Master" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="row-date">Aug 2026 – Present</span>
+      </div>
     </div>
 
-    <div class="proj-row">
+    <div class="row">
       <div>
-        <p class="proj-name">PYNQ-Z2 AES / DES / GCD Embedded Crypto</p>
-        <p class="proj-desc">AES, DES, and GCD hardware IPs in Verilog, synthesized via Vivado/Vitis with FreeRTOS on PYNQ-Z2. Packaged into a custom Linux kernel build for full FPGA deployment.</p>
-        <p class="proj-metric">Full Linux kernel deployment on PYNQ-Z2</p>
+        <p class="row-title">B.S. Capstone: Exam Invigilation &amp; Two-Factor Authentication</p>
+        <p class="row-desc">Swin-T-V2 person/hand/background segmentation with a lightweight ShuffleNet-V2 face-ID model, plus
+          voice + face two-factor authentication (published at ICETA 2024, second author).</p>
+        <p class="metric">Segmentation 92.74% pixel acc. · Face ID 98.6% · Speaker ID 98.9% (EER 3.46%)</p>
         <div class="tag-row">
-          <span class="sm-tag">Verilog</span><span class="sm-tag">Vivado</span>
-          <span class="sm-tag">FreeRTOS</span><span class="sm-tag">PYNQ-Z2</span><span class="sm-tag">Linux</span>
+          <span class="sm-tag">Swin Transformer V2</span><span class="sm-tag">ShuffleNet V2</span><span class="sm-tag">Speaker Verification</span>
         </div>
       </div>
-      <a class="gh-link" href="https://github.com/brian10420/PYNQ-Z2-AES-DES-GCD-Embedded-Crypto" target="_blank">GitHub ↗</a>
+      <div class="links-col">
+        <span class="row-date">Feb 2024 – Jan 2025</span>
+      </div>
     </div>
 
-    <div class="proj-row">
+    <div class="row">
       <div>
-        <p class="proj-name">URDiary — AI Conversational Diary</p>
-        <p class="proj-desc">Docker-deployed diary system using LLM APIs with persistent memory. Users journal through natural conversation; includes long-term emotion tracking and support.</p>
-        <p class="proj-metric">Docker · Persistent memory · Emotion analysis</p>
+        <p class="row-title">Hardware Crypto IPs on Zynq-7000 (PYNQ-Z2)</p>
+        <p class="row-desc">Wrote a DES core in Verilog and packaged it with OpenCores AES and GCD cores (VHDL) as AXI IPs in the
+          Zynq programmable logic; FreeRTOS three-task test app; PetaLinux kernel-module driver (ioctl) and device tree to drive
+          the IPs from user space.</p>
         <div class="tag-row">
-          <span class="sm-tag">Python</span><span class="sm-tag">Docker</span>
-          <span class="sm-tag">LLM API</span><span class="sm-tag">Memory Mgmt</span>
+          <span class="sm-tag">Verilog / VHDL</span><span class="sm-tag">Vivado / Vitis</span>
+          <span class="sm-tag">FreeRTOS</span><span class="sm-tag">PetaLinux</span>
         </div>
       </div>
-      <a class="gh-link" href="https://github.com/brian10420/URDiary" target="_blank">GitHub ↗</a>
+      <div class="links-col">
+        <span class="row-date">Feb – Jun 2025</span>
+      </div>
     </div>
 
+    <div class="row">
+      <div>
+        <p class="row-title">Google QUEST Q&amp;A Labeling Ensemble</p>
+        <p class="row-desc">Length-adaptive RoBERTa / DeBERTa / Mamba-1.4B ensemble with Optuna-weighted stacking.</p>
+        <p class="metric">Out-of-fold Spearman 0.488</p>
+        <div class="tag-row">
+          <span class="sm-tag">RoBERTa</span><span class="sm-tag">DeBERTa</span><span class="sm-tag">Mamba</span><span class="sm-tag">Optuna</span>
+        </div>
+      </div>
+      <div class="links-col">
+        <a class="gh-link" href="https://github.com/brian10420/Google-Quest-QA-Ensemble" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="row-date">Dec 2025 – Jan 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="section reveal">
+    <div class="sec-head"><h2 class="sec-title">Education</h2><div class="sec-line"></div></div>
+    <div class="row">
+      <div>
+        <p class="row-title">M.S., Electrical Engineering</p>
+        <p class="row-sub">National Changhua University of Education · Average 94.8/100 · Advisor: Prof. Wen-Ren Yang</p>
+      </div>
+      <p class="row-date">Sep 2025 – Sep 2027 (expected)</p>
+    </div>
+    <div class="row">
+      <div>
+        <p class="row-title">B.S., Electrical Engineering</p>
+        <p class="row-sub">National Changhua University of Education · GPA 3.5/4.0 · final-year semester averages 90.1 and 96.0/100</p>
+      </div>
+      <p class="row-date">Sep 2021 – Jul 2025</p>
+    </div>
   </section>
 
   <!-- Skills -->
-  <section class="section reveal">
-    <div class="sec-head"><span class="sec-title">Technical Skills</span><div class="sec-line"></div></div>
+  <section id="skills" class="section reveal">
+    <div class="sec-head"><h2 class="sec-title">Technical Skills</h2><div class="sec-line"></div></div>
     <div class="skills-grid">
       <div class="skill-group">
-        <h4>ML / DL</h4>
+        <h3>ML / DL</h3>
         <div class="tag-row">
-          <span class="sm-tag">PyTorch</span><span class="sm-tag">HuggingFace</span>
-          <span class="sm-tag">Mamba/SSM</span><span class="sm-tag">Multimodal</span><span class="sm-tag">NLP</span>
+          <span class="sm-tag">PyTorch</span><span class="sm-tag">Mamba (mamba-ssm)</span><span class="sm-tag">HuggingFace</span>
+          <span class="sm-tag">WavLM</span><span class="sm-tag">Multimodal Fusion</span><span class="sm-tag">Optuna</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Languages</h4>
+        <h3>LLM Apps &amp; Agents</h3>
         <div class="tag-row">
-          <span class="sm-tag">Python</span><span class="sm-tag">C / C++</span>
-          <span class="sm-tag">MATLAB</span><span class="sm-tag">Verilog</span>
+          <span class="sm-tag">Claude / OpenAI / Gemini APIs</span><span class="sm-tag">llama.cpp</span>
+          <span class="sm-tag">RAG (BM25 + embeddings)</span><span class="sm-tag">Claude Code agents</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Embedded &amp; Systems</h4>
+        <h3>Edge AI &amp; Embedded</h3>
         <div class="tag-row">
-          <span class="sm-tag">Vivado / Vitis</span><span class="sm-tag">FreeRTOS</span>
-          <span class="sm-tag">PYNQ-Z2</span><span class="sm-tag">Linux Kernel</span>
+          <span class="sm-tag">INT8 quantization</span><span class="sm-tag">Arm Ethos-U55 / Vela</span>
+          <span class="sm-tag">Zynq / Artix-7 FPGA</span><span class="sm-tag">FreeRTOS</span><span class="sm-tag">PetaLinux</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Programming</h3>
+        <div class="tag-row">
+          <span class="sm-tag">Python</span><span class="sm-tag">C / C++</span><span class="sm-tag">JavaScript</span>
+          <span class="sm-tag">MATLAB</span><span class="sm-tag">Verilog / VHDL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Systems</h3>
+        <div class="tag-row">
+          <span class="sm-tag">Linux</span><span class="sm-tag">Slurm</span><span class="sm-tag">Ansible</span>
+          <span class="sm-tag">Docker / Apptainer</span><span class="sm-tag">FastAPI</span><span class="sm-tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="tag-row">
+          <span class="sm-tag">Mandarin (native)</span><span class="sm-tag">English (professional working)</span>
         </div>
       </div>
     </div>
@@ -666,51 +658,48 @@
 
   <!-- Contact -->
   <section id="contact" class="section reveal">
-    <div class="sec-head"><span class="sec-title">Contact</span><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title">Contact</h2><div class="sec-line"></div></div>
     <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1rem;">
-      Open to research collaborations, ML engineering internships, and full-time roles.
+      Open to research collaborations, ML / AI engineering internships, and 研發替代役 (R&amp;D alternative service) roles from late 2027.
     </p>
     <div class="profile-links">
       <a class="link-chip" href="mailto:brian104120@gmail.com">✉ brian104120@gmail.com</a>
-      <a class="link-chip" href="https://github.com/brian10420" target="_blank">⌥ GitHub</a>
-      <a class="link-chip" href="https://ncue-ee-aial.github.io/Artificial-Intelligence-Application-Laboratory-Website/" target="_blank">⬡ AI Application Lab</a>
+      <a class="link-chip" href="Tingyi_Lin_CV.pdf" target="_blank" rel="noopener">⤓ CV (PDF)</a>
+      <a class="link-chip" href="https://github.com/brian10420" target="_blank" rel="noopener">⌥ GitHub</a>
+      <a class="link-chip" href="https://orcid.org/0009-0001-2241-6221" target="_blank" rel="noopener">ⓘ ORCID</a>
+      <a class="link-chip" href="https://www.linkedin.com/in/tingyi-lin-ncue/" target="_blank" rel="noopener">in LinkedIn</a>
+      <a class="link-chip" href="https://ncue-ee-aial.github.io/" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg>AI Application Laboratory</a>
     </div>
   </section>
 
-</div>
+</main>
 
 <footer>
-  Ting-Yi Lin (林庭毅) · NCUE Electrical Engineering · 2025
+  Tingyi Lin (林庭毅) · NCUE Electrical Engineering · Updated December 2026
 </footer>
 
 <script>
-  // ── Scroll reveal ──
-  const io = new IntersectionObserver(
-    es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-    { threshold: 0.07 }
-  );
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Scroll reveal
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }),
+      { threshold: 0.07 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
 
-  // ── Dark mode toggle ──
+  // Dark mode toggle
   const btn = document.getElementById('theme-toggle');
-  const html = document.documentElement;
-
-  // Restore saved preference
-  const saved = localStorage.getItem('theme');
-  if (saved === 'dark') { html.setAttribute('data-theme', 'dark'); btn.textContent = '🌙'; }
-  else { btn.textContent = '☀️'; }
-
+  const root = document.documentElement;
+  const sync = () => { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️'; };
+  sync();
   btn.addEventListener('click', () => {
-    const isDark = html.getAttribute('data-theme') === 'dark';
-    if (isDark) {
-      html.removeAttribute('data-theme');
-      btn.textContent = '☀️';
-      localStorage.setItem('theme', 'light');
-    } else {
-      html.setAttribute('data-theme', 'dark');
-      btn.textContent = '🌙';
-      localStorage.setItem('theme', 'dark');
-    }
+    const dark = root.getAttribute('data-theme') === 'dark';
+    if (dark) { root.removeAttribute('data-theme'); localStorage.setItem('theme', 'light'); }
+    else { root.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); }
+    sync();
   });
 </script>
 
