@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotion as a Distribution — Tingyi Lin</title>
+  <meta name="description" content="Joint valence–arousal probability learning for speaker-independent multimodal emotion recognition: a bidirectional Mamba speech+text model with a 9×9 V–A probability head. Tingyi Lin, Wen-Ren Yang, Kuanwei Chen. Under review at Speech Communication; arXiv:2609.05755.">
+  <meta name="author" content="Tingyi Lin">
+  <link rel="canonical" href="https://brian10420.github.io/papers/emotion-as-a-distribution/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Emotion as a Distribution: Joint Valence–Arousal Probability Learning">
+  <meta property="og:description" content="A bidirectional Mamba speech+text model that outputs a 9×9 valence–arousal probability map. Under review at Speech Communication (arXiv:2609.05755).">
+  <meta property="og:url" content="https://brian10420.github.io/papers/emotion-as-a-distribution/">
+  <meta property="og:image" content="https://brian10420.github.io/assets/fig/echomind-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a56db'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3ETL%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Emotion as a Distribution: Joint Valence–Arousal Probability Learning for Speaker-Independent Multimodal Emotion Recognition",
+    "author": [
+      {"@type": "Person", "name": "Tingyi Lin", "url": "https://brian10420.github.io/"},
+      {"@type": "Person", "name": "Wen-Ren Yang"},
+      {"@type": "Person", "name": "Kuanwei Chen"}
+    ],
+    "datePublished": "2026-09",
+    "url": "https://arxiv.org/abs/2609.05755",
+    "sameAs": "https://arxiv.org/abs/2609.05755",
+    "creativeWorkStatus": "Under review"
+  }
+  </script>
+  <script>
+    (function () {
+      var d = document.documentElement, t, l, p;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.setAttribute('data-theme', 'dark');
+      p = new URLSearchParams(location.search).get('lang');
+      if (p === 'zh' || p === 'en') l = p;
+      if (l !== 'zh' && l !== 'en') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+      d.setAttribute('data-lang', l); d.lang = l === 'zh' ? 'zh-Hant' : 'en';
+      d.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-title-zh="把情緒視為分布（Emotion as a Distribution）— 林庭毅">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到主要內容</span></a>
+
+<nav aria-label="Main">
+  <div class="nav-inner">
+    <span class="nav-name"><a href="../../"><span class="en">← Tingyi Lin</span><span class="zh">← 林庭毅</span></a></span>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="../../#publications"><span class="en">All publications</span><span class="zh">所有論文</span></a></li>
+      </ul>
+      <button id="lang-toggle" type="button" aria-label="切換為中文" title="切換為中文">中文</button>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page">
+  <p class="crumb"><a href="../../#publications"><span class="en">Publications</span><span class="zh">論文</span></a> / <span class="en">Journal paper under review</span><span class="zh">期刊論文（審稿中）</span></p>
+
+  <header class="paper-head">
+    <h1 class="paper-title">Emotion as a Distribution: Joint Valence–Arousal Probability Learning for Speaker-Independent Multimodal Emotion Recognition</h1>
+    <p class="paper-title-zh zh">把情緒視為分布：用於跨語者多模態情緒辨識的效價–喚醒聯合機率學習</p>
+    <p class="paper-authors"><span class="me">Tingyi Lin</span>, Wen-Ren Yang, Kuanwei Chen</p>
+    <p class="paper-affil"><span class="en">EE, National Changhua University of Education (T. Lin, W.-R. Yang) · CSIE, National Central University (K. Chen) · corresponding author: Tingyi Lin</span><span class="zh">彰化師範大學電機工程學系（林庭毅、楊文然）· 中央大學資訊工程學系（K. Chen）· 通訊作者：林庭毅</span></p>
+    <p class="paper-venue"><span class="en">Under review at Speech Communication · preprint on arXiv, September 2026</span><span class="zh">Speech Communication 審稿中 · arXiv 預印本，2026 年 9 月</span></p>
+    <div class="badge-row">
+      <span class="badge b-amber"><span class="en">Under review</span><span class="zh">審稿中</span></span>
+      <span class="badge b-blue"><span class="en">First author</span><span class="zh">第一作者</span></span>
+      <a class="badge b-gray" href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv:2609.05755 ↗</a>
+      <a class="badge b-gray" href="https://arxiv.org/pdf/2609.05755" target="_blank" rel="noopener">PDF ↗</a>
+      <a class="badge b-gray" href="https://github.com/brian10420/EchoMind-Mamba-VA-SER" target="_blank" rel="noopener"><span class="en">Code (MIT) ↗</span><span class="zh">程式碼（MIT）↗</span></a>
+      <a class="badge b-gray" href="https://doi.org/10.5281/zenodo.21904810" target="_blank" rel="noopener"><span class="en">Zenodo archive ↗</span><span class="zh">Zenodo 封存 ↗</span></a>
+    </div>
+  </header>
+
+  <section class="section">
+    <figure class="fig">
+      <img src="../../assets/fig/echomind-overview.webp" width="1600" height="640"
+           alt="Overview: speech and text go through frozen or light encoders into a Mamba backbone with cross-attention fusion; one shared trunk feeds a 4-class head and a 9-by-9 joint valence-arousal probability head. Per-class mean maps for angry, happy/excited, sad and neutral land in their expected quadrants.">
+      <figcaption><span class="en">One shared trunk, two read-outs: a 4-class decision and a 9×9 joint valence–arousal probability map. Right: the per-class mean map on held-out speakers — each emotion lands in its expected quadrant of the circumplex. (Overview figure from the project README.)</span><span class="zh">一個共用主幹、兩個輸出：4 類情緒判斷，以及 9×9 效價–喚醒聯合機率圖。右：在未見過的語者上，各類別的平均機率圖——每種情緒都落在環狀模型（circumplex）中預期的象限。（概覽圖取自專案 README。）</span></figcaption>
+    </figure>
+
+    <div class="sec-head"><h2 class="sec-title"><span class="en">In one paragraph</span><span class="zh">一段話說明</span></h2><div class="sec-line"></div></div>
+    <div class="prose">
+      <p class="en">Most multimodal emotion recognizers squeeze an utterance into one hard label, although human emotion is graded and
+        often mixed. This paper keeps the categorical decision but adds a second read-out: a 9×9 probability matrix over the
+        valence–arousal plane, trained with a two-dimensional Gaussian soft target. The model fuses speech and text with a
+        bidirectional Mamba backbone (16.9M trainable parameters). Evaluation is strictly speaker-independent: 5-fold
+        leave-one-session-out on IEMOCAP with a rotating inner validation session, headline numbers only on the held-out session,
+        three seeds. Transformer and Mamba-1/2/3 backbones are compared inside one fixed pipeline at matched depth and width,
+        and a cross-corpus test runs on MSP-IMPROV.</p>
+      <p class="zh">多數多模態情緒辨識模型把一句話壓成單一的硬標籤，但人的情緒有程度之分，也常常是混合的。
+        這篇論文保留類別判斷，另外加上第二個輸出：效價–喚醒平面上的 9×9 機率矩陣，以二維高斯軟標籤訓練。
+        模型以雙向 Mamba 骨幹融合語音與文字（16.9M 可訓練參數）。評估嚴格採跨語者設定：IEMOCAP 5-fold leave-one-session-out，
+        內層驗證 session 輪替，主要數字只在保留的測試 session 上報告，跑 3 個隨機種子。
+        Transformer 與 Mamba-1/2/3 骨幹在同一條固定流程、相同深度與寬度下比較，並在 MSP-IMPROV 上做跨語料庫測試。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Key results</span><span class="zh">主要結果</span></h2><div class="sec-line"></div></div>
+    <div class="pub-stats wide">
+      <div class="stat"><span class="stat-val">73.0 ± 0.3%</span><span class="stat-lbl"><span class="en">UA, 3 seeds</span><span class="zh">UA，3 種子</span></span></div>
+      <div class="stat"><span class="stat-val">+3.0 pts</span><span class="stat-lbl"><span class="en">vs. Transformer</span><span class="zh">vs. Transformer</span></span></div>
+      <div class="stat"><span class="stat-val">0.66 / 0.66</span><span class="stat-lbl">V / A CCC</span></div>
+      <div class="stat"><span class="stat-val">76.6 ± 1.3%</span><span class="stat-lbl"><span class="en">w/ frozen WavLM</span><span class="zh">凍結 WavLM</span></span></div>
+    </div>
+    <div class="prose" style="margin-top:1rem;">
+      <ul class="en">
+        <li>The dual-head Mamba system reaches <strong>73.0% ± 0.3</strong> unweighted accuracy on IEMOCAP (speaker-independent, three seeds).</li>
+        <li>It beats the Transformer fusion baseline at matched depth and width by <strong>3.0 UA points</strong>
+          (95% session-bootstrap CI [1.0, 4.7]; significant under a paired t-test and a session-level bootstrap).</li>
+        <li>Swapping the ~1M-parameter trainable front-end for frozen WavLM-Large features lifts the same architecture to <strong>76.6% ± 1.3</strong>.</li>
+        <li>With no point-regression loss, the center of mass of the predicted map tracks valence and arousal at <strong>CCC 0.66 / 0.66</strong>.</li>
+      </ul>
+      <ul class="zh">
+        <li>雙輸出頭 Mamba 系統在 IEMOCAP 上達到 <strong>73.0% ± 0.3</strong> 未加權準確率（UA；跨語者、3 個種子）。</li>
+        <li>在相同深度與寬度下，比 Transformer 融合基線高 <strong>3.0 個 UA 百分點</strong>
+          （95% session-bootstrap 信賴區間 [1.0, 4.7]；成對 t 檢定與 session 層級 bootstrap 皆顯著）。</li>
+        <li>把約 1M 參數的可訓練前端換成凍結的 WavLM-Large 特徵，同一架構提升到 <strong>76.6% ± 1.3</strong>。</li>
+        <li>不使用點回歸損失，預測機率圖的質心仍能追蹤效價與喚醒值，<strong>CCC 0.66 / 0.66</strong>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">What the paper does not claim</span><span class="zh">論文刻意不宣稱的事</span></h2><div class="sec-line"></div></div>
+    <div class="prose">
+      <p class="en">Pre-specified controls scope the claims. These limits are reported in the paper itself:</p>
+      <p class="zh">論文事先設定了對照實驗來界定結論範圍，以下限制都寫在論文本文中：</p>
+      <ul class="en">
+        <li>No latency or memory advantage over the Transformer at these sequence lengths.</li>
+        <li>Simpler valence–arousal auxiliary targets reproduce the classification gain within noise; the head's specific value is the normalized affect distribution itself.</li>
+        <li>A dedicated regression head tracks the continuous ratings slightly better.</li>
+        <li>The center of mass mostly reflects between-class structure; within-class tracking is weaker (arousal r = 0.52, valence r = 0.27 for the representative seed).</li>
+        <li>Entropy is only weakly linked to categorical rater ambiguity, and it is not a reliable flag for wrong predictions.</li>
+        <li>The work is motivated by supportive applications such as counseling support; the paper measures recognition only and makes no clinical claim.</li>
+      </ul>
+      <ul class="zh">
+        <li>在這些序列長度下，相較 Transformer 沒有延遲或記憶體上的優勢。</li>
+        <li>較簡單的效價–喚醒輔助目標也能在雜訊範圍內重現分類提升；這個輸出頭真正的價值，是它輸出的正規化情緒分布本身。</li>
+        <li>專用的回歸輸出頭追蹤連續評分略好一些。</li>
+        <li>質心主要反映類別之間的結構；類別內的追蹤較弱（代表性種子：喚醒 r = 0.52、效價 r = 0.27）。</li>
+        <li>熵與標註者在類別上的分歧只有微弱關聯，也不是判斷預測錯誤的可靠指標。</li>
+        <li>研究動機是支持性的應用（例如諮商輔助）；本文只評估辨識表現，不做任何臨床宣稱。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Figures from the paper</span><span class="zh">論文圖表</span></h2><div class="sec-line"></div></div>
+
+    <figure class="fig narrow">
+      <img src="../../assets/fig/va-examples.webp" width="1099" height="995" loading="lazy"
+           alt="Four 9-by-9 valence-arousal probability maps for high-entropy test utterances; the probability mass spreads over several regions.">
+      <figcaption><span class="en">Predicted 9×9 V–A maps for four of the highest-entropy test utterances. The mass spreads over several regions and straddles the true/predicted category boundary — multi-peaked outputs that a grid head can represent and a hard classifier cannot.</span><span class="zh">熵最高的四句測試語句的 9×9 V–A 預測圖。機率質量分散在多個區域，橫跨真實與預測類別的邊界——這種多峰的輸出，網格輸出頭表示得出來，硬分類器做不到。</span></figcaption>
+    </figure>
+
+    <figure class="fig narrow">
+      <img src="../../assets/fig/va-expectation-scatter.webp" width="1072" height="620" loading="lazy"
+           alt="Scatter plots of the predicted map's center of mass against ground-truth valence and arousal, with fitted lines of slope about 0.5.">
+      <figcaption><span class="en">Center of mass of the predicted map vs. ground-truth valence and arousal, learned without any point-regression loss. The fitted slope of about 0.5 (solid line vs. the dashed identity) is the expected shrinkage of a center-of-mass read-out on a bounded grid.</span><span class="zh">預測機率圖的質心對照真實的效價與喚醒值；訓練時沒有任何點回歸損失。擬合斜率約 0.5（實線對照虛線的 y = x），是有界網格上以質心讀出時預期會有的收縮。</span></figcaption>
+    </figure>
+
+    <figure class="fig narrow">
+      <img src="../../assets/fig/va-calibration.webp" width="1100" height="607" loading="lazy"
+           alt="Two reliability diagrams: before temperature scaling the curve sits below the diagonal; after it the curve follows the diagonal.">
+      <figcaption><span class="en">Reliability diagrams on the pooled test sessions. Raw confidence is over-confident (ECE 0.20); a single temperature fitted on the validation session only brings test ECE to 0.02 without changing any decision.</span><span class="zh">合併測試 session 的可靠度圖。原始信心度過度自信（ECE 0.20）；只用驗證 session 擬合的單一溫度參數，把測試 ECE 降到 0.02，且不改變任何一個預測類別。</span></figcaption>
+    </figure>
+    <p class="fig-credit"><span class="en">Figures from arXiv:2609.05755 (Lin, Yang &amp; Chen, 2026).</span><span class="zh">圖片取自 arXiv:2609.05755（Lin、Yang、Chen，2026）。</span></p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Cite</span><span class="zh">引用</span></h2><div class="sec-line"></div></div>
+    <button class="copy-btn" type="button" data-target="bib"><span class="en">Copy BibTeX</span><span class="zh">複製 BibTeX</span></button>
+<pre class="bib" id="bib">@misc{lin2026emotion,
+  title         = {Emotion as a Distribution: Joint Valence--Arousal Probability Learning
+                   for Speaker-Independent Multimodal Emotion Recognition},
+  author        = {Lin, Tingyi and Yang, Wen-Ren and Chen, Kuanwei},
+  year          = {2026},
+  eprint        = {2609.05755},
+  archivePrefix = {arXiv},
+  note          = {Under review at Speech Communication}
+}</pre>
+  </section>
+</main>
+
+<footer>
+  <a href="../../"><span class="en">Tingyi Lin (林庭毅)</span><span class="zh">林庭毅 Tingyi Lin</span></a> ·
+  <span class="en">NCUE Electrical Engineering · Updated December 2026</span><span class="zh">彰師大電機工程學系 · 2026 年 12 月更新</span>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>

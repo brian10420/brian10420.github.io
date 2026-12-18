@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignDATA: Data Pipeline for Sign Language Translation — Tingyi Lin</title>
+  <meta name="description" content="SignDATA, a config-driven preprocessing toolkit that standardizes heterogeneous sign-language corpora into comparable pose or video outputs. Kuanwei Chen, Tingyi Lin. Preprint, arXiv:2604.20357.">
+  <meta name="author" content="Tingyi Lin">
+  <link rel="canonical" href="https://brian10420.github.io/papers/signdata/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SignDATA: Data Pipeline for Sign Language Translation">
+  <meta property="og:description" content="A config-driven preprocessing toolkit for sign-language corpora. Preprint, arXiv:2604.20357.">
+  <meta property="og:url" content="https://brian10420.github.io/papers/signdata/">
+  <meta property="og:image" content="https://brian10420.github.io/assets/fig/signdata-pipeline.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a56db'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3ETL%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SignDATA: Data Pipeline for Sign Language Translation",
+    "author": [
+      {"@type": "Person", "name": "Kuanwei Chen"},
+      {"@type": "Person", "name": "Tingyi Lin", "url": "https://brian10420.github.io/"}
+    ],
+    "datePublished": "2026-04",
+    "url": "https://arxiv.org/abs/2604.20357",
+    "sameAs": "https://arxiv.org/abs/2604.20357"
+  }
+  </script>
+  <script>
+    (function () {
+      var d = document.documentElement, t, l, p;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.setAttribute('data-theme', 'dark');
+      p = new URLSearchParams(location.search).get('lang');
+      if (p === 'zh' || p === 'en') l = p;
+      if (l !== 'zh' && l !== 'en') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+      d.setAttribute('data-lang', l); d.lang = l === 'zh' ? 'zh-Hant' : 'en';
+      d.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-title-zh="SignDATA：手語翻譯資料前處理管線 — 林庭毅">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到主要內容</span></a>
+
+<nav aria-label="Main">
+  <div class="nav-inner">
+    <span class="nav-name"><a href="../../"><span class="en">← Tingyi Lin</span><span class="zh">← 林庭毅</span></a></span>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="../../#publications"><span class="en">All publications</span><span class="zh">所有論文</span></a></li>
+      </ul>
+      <button id="lang-toggle" type="button" aria-label="切換為中文" title="切換為中文">中文</button>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page">
+  <p class="crumb"><a href="../../#publications"><span class="en">Publications</span><span class="zh">論文</span></a> / <span class="en">Preprint</span><span class="zh">預印本</span></p>
+
+  <header class="paper-head">
+    <h1 class="paper-title">SignDATA: Data Pipeline for Sign Language Translation</h1>
+    <p class="paper-title-zh zh">SignDATA：手語翻譯的資料前處理管線</p>
+    <p class="paper-authors">Kuanwei Chen, <span class="me">Tingyi Lin</span></p>
+    <p class="paper-affil"><span class="en">CSIE, National Central University (K. Chen, corresponding author) · EE, National Changhua University of Education (T. Lin)</span><span class="zh">中央大學資訊工程學系（K. Chen，通訊作者）· 彰化師範大學電機工程學系（林庭毅）</span></p>
+    <p class="paper-venue"><span class="en">Preprint on arXiv, April 2026</span><span class="zh">arXiv 預印本，2026 年 4 月</span></p>
+    <div class="badge-row">
+      <span class="badge b-gray"><span class="en">Preprint</span><span class="zh">預印本</span></span>
+      <span class="badge b-blue"><span class="en">Second author</span><span class="zh">第二作者</span></span>
+      <a class="badge b-gray" href="https://arxiv.org/abs/2604.20357" target="_blank" rel="noopener">arXiv:2604.20357 ↗</a>
+      <a class="badge b-gray" href="https://arxiv.org/pdf/2604.20357" target="_blank" rel="noopener">PDF ↗</a>
+      <a class="badge b-gray" href="https://github.com/balaboom123/signdata-slt" target="_blank" rel="noopener"><span class="en">Code ↗</span><span class="zh">程式碼 ↗</span></a>
+    </div>
+  </header>
+
+  <section class="section">
+    <figure class="fig">
+      <img src="../../assets/fig/signdata-pipeline.webp" width="1600" height="452"
+           alt="SignDATA pipeline: dataset adapter, canonical manifest, then a pose pipeline or a video pipeline, optional post-processing, and format export.">
+      <figcaption><span class="en">The end-to-end pipeline. Dataset adapters acquire or validate raw data and produce a canonical manifest. The pose pipeline extracts skeletal landmarks with optional normalization; the video pipeline crops and segments the raw footage. Both export to configurable sharded formats for training.</span><span class="zh">端到端流程。資料集轉接器先取得或驗證原始資料，產生標準化的 manifest；pose 流程擷取骨架關鍵點並可選擇正規化，video 流程則裁切並切分原始影片。兩者都匯出成可設定的分片格式，供後續訓練使用。</span></figcaption>
+    </figure>
+    <p class="fig-credit"><span class="en">Figure from arXiv:2604.20357 (Chen &amp; Lin, 2026).</span><span class="zh">圖片取自 arXiv:2604.20357（Chen、Lin，2026）。</span></p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">In one paragraph</span><span class="zh">一段話說明</span></h2><div class="sec-line"></div></div>
+    <div class="prose">
+      <p class="en">Sign-language datasets differ in annotation schema, clip timing, signer framing and privacy constraints, and the step
+        that turns raw video into training-ready data is usually fragmented, tied to one backend and weakly documented.
+        SignDATA is a config-driven preprocessing toolkit that standardizes these corpora into comparable outputs. It offers two
+        end-to-end recipes: a <strong>pose recipe</strong> (acquisition, manifesting, person localization, clipping, cropping,
+        landmark extraction, normalization and WebDataset export) and a <strong>video recipe</strong> that packages
+        signer-cropped video instead of poses. MediaPipe and MMPose backends sit behind one interface; jobs are typed schemas
+        with experiment-level overrides; every stage is checkpointed with config- and manifest-aware hashes. The goal is a
+        reproducible preprocessing layer that makes extractor choice, normalization policy and privacy trade-offs explicit and
+        comparable.</p>
+      <p class="zh">手語資料集在標註格式、片段時間切分、手語者入鏡方式與隱私限制上各不相同；而把原始影片轉成可訓練資料的前處理步驟，
+        通常零散、綁定單一後端，也很少被完整記錄。SignDATA 是以設定檔驅動的前處理工具，把這些語料標準化成可互相比較的輸出。
+        它提供兩條端到端流程：<strong>pose 流程</strong>（取得資料、建立 manifest、人物定位、切片、裁切、關鍵點擷取、正規化、匯出 WebDataset），
+        以及以裁切後的手語者影片取代姿態的 <strong>video 流程</strong>。MediaPipe 與 MMPose 兩種後端共用同一個介面；
+        工作以型別化的設定描述，可在實驗層級覆寫；每個階段都有依設定與 manifest 計算雜湊的檢查點。
+        目標是一個可重現的前處理層，讓關鍵點擷取器的選擇、正規化策略與隱私取捨都變得明確、可比較。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Cite</span><span class="zh">引用</span></h2><div class="sec-line"></div></div>
+    <button class="copy-btn" type="button" data-target="bib"><span class="en">Copy BibTeX</span><span class="zh">複製 BibTeX</span></button>
+<pre class="bib" id="bib">@misc{chen2026signdata,
+  title         = {SignDATA: Data Pipeline for Sign Language Translation},
+  author        = {Chen, Kuanwei and Lin, Tingyi},
+  year          = {2026},
+  eprint        = {2604.20357},
+  archivePrefix = {arXiv}
+}</pre>
+  </section>
+</main>
+
+<footer>
+  <a href="../../"><span class="en">Tingyi Lin (林庭毅)</span><span class="zh">林庭毅 Tingyi Lin</span></a> ·
+  <span class="en">NCUE Electrical Engineering · Updated December 2026</span><span class="zh">彰師大電機工程學系 · 2026 年 12 月更新</span>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>

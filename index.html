@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tingyi Lin (林庭毅) — Speech Emotion Recognition · Mamba · Edge AI</title>
-  <meta name="description" content="Tingyi Lin (林庭毅), M.S. student in Electrical Engineering at NCUE, Taiwan. Speech+text emotion recognition with Mamba state space models; first-author paper under review. Open to ML internships and 研發替代役 (R&D alternative service) roles from late 2027.">
+  <meta name="description" content="Tingyi Lin (林庭毅), M.S. student in Electrical Engineering at NCUE, Taiwan. Speech+text emotion recognition with Mamba state space models; first-author paper under review. Open to ML internships and 研發替代役 (R&D alternative service) roles from late 2027. 中文版：點右上角「中文」。">
   <meta name="author" content="Tingyi Lin">
   <link rel="canonical" href="https://brian10420.github.io/">
   <meta property="og:type" content="profile">
@@ -35,262 +35,25 @@
   }
   </script>
   <script>
-    // Theme before first paint: saved choice, else the system preference.
+    // Before first paint: theme (saved, else system) and language (?lang=, saved, else browser).
     (function () {
-      var t = localStorage.getItem('theme');
-      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-      document.documentElement.classList.add('js');
+      var d = document.documentElement, t, l, p;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.setAttribute('data-theme', 'dark');
+      p = new URLSearchParams(location.search).get('lang');
+      if (p === 'zh' || p === 'en') l = p;
+      if (l !== 'zh' && l !== 'en') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+      d.setAttribute('data-lang', l); d.lang = l === 'zh' ? 'zh-Hant' : 'en';
+      d.classList.add('js');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:       #ffffff;
-      --surface:  #f8f9fa;
-      --border:   #e9ecef;
-      --border2:  #dee2e6;
-      --accent:   #1a56db;
-      --accent-h: #1040b0;
-      --green:    #0e7c59;
-      --text:     #111827;
-      --muted:    #6b7280;
-      --light:    #f3f4f6;
-      --nav-bg:   rgba(255,255,255,0.95);
-      --tag-bg:   #eff6ff;
-      --tag-bd:   #bfdbfe;
-    }
-
-    html[data-theme="dark"] {
-      --bg:       #0f1117;
-      --surface:  #161b27;
-      --border:   #1e2536;
-      --border2:  #2a3347;
-      --accent:   #4d8ef0;
-      --accent-h: #6aa3f5;
-      --green:    #34d399;
-      --text:     #e2e8f0;
-      --muted:    #8b98ad;
-      --light:    #161b27;
-      --nav-bg:   rgba(15,17,23,0.95);
-      --tag-bg:   rgba(77,142,240,0.1);
-      --tag-bd:   rgba(77,142,240,0.3);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-      font-size: 14px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .skip { position: absolute; left: -999px; top: 0; background: var(--bg); padding: 0.5rem 1rem; z-index: 200; }
-    .skip:focus { left: 0.5rem; }
-
-    /* ── Nav ── */
-    nav {
-      position: sticky;
-      top: 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      z-index: 100;
-    }
-    .nav-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 52px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .nav-name { font-size: 0.875rem; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
-    .nav-right { display: flex; align-items: center; }
-    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
-    .nav-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── Layout ── */
-    .page { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
-
-    /* ── Profile ── */
-    #profile { padding: 3.5rem 0 3rem; border-bottom: 1px solid var(--border); }
-    .profile-grid { display: grid; grid-template-columns: 130px 1fr; gap: 2.5rem; align-items: start; }
-    .profile-photo {
-      width: 130px; height: 160px; object-fit: cover; object-position: center top;
-      border-radius: 4px; border: 1px solid var(--border2); display: block;
-    }
-    .profile-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
-      color: var(--text); margin-bottom: 0.2rem;
-    }
-    .profile-name-zh {
-      font-family: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
-      font-weight: 400; font-size: 1.2rem; color: var(--muted); margin-left: 0.5rem;
-    }
-    .profile-role { font-size: 0.83rem; color: var(--muted); margin: 0.4rem 0 1rem; line-height: 1.5; }
-    .profile-bio { font-size: 0.88rem; line-height: 1.75; margin-bottom: 0.9rem; max-width: 600px; }
-    .profile-bio strong { font-weight: 600; }
-    .open-to {
-      font-size: 0.82rem; color: var(--green); margin-bottom: 1.2rem; max-width: 600px;
-      padding: 0.45rem 0.75rem; border-left: 3px solid var(--green); background: var(--surface); border-radius: 0 3px 3px 0;
-    }
-    .profile-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .link-chip {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      font-size: 0.76rem; padding: 0.28rem 0.75rem; border-radius: 3px;
-      border: 1px solid var(--border2); color: var(--muted); background: var(--bg);
-      text-decoration: none; transition: border-color 0.15s, color 0.15s;
-    }
-    .link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-    /* ── Sections ── */
-    .section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
-    .section:last-child { border-bottom: none; }
-    .sec-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-    .sec-title {
-      font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
-      color: var(--muted); white-space: nowrap;
-    }
-    .sec-line { flex: 1; height: 1px; background: var(--border); }
-
-    /* ── News ── */
-    .news-row {
-      display: grid; grid-template-columns: 80px 1fr; gap: 1rem; padding: 0.5rem 0;
-      font-size: 0.85rem; border-bottom: 1px solid var(--light);
-    }
-    .news-row:last-child { border-bottom: none; }
-    .news-date { color: var(--muted); font-size: 0.78rem; padding-top: 0.05rem; }
-    .news-row strong { color: var(--accent); font-weight: 500; }
-
-    /* ── Interests ── */
-    .interests { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .int-tag {
-      font-size: 0.77rem; padding: 0.3rem 0.75rem; border-radius: 3px;
-      background: var(--tag-bg); color: var(--accent); border: 1px solid var(--tag-bd);
-    }
-
-    /* ── Publications ── */
-    .pub-box {
-      border: 1px solid var(--border2); border-left: 3px solid var(--accent); border-radius: 4px;
-      padding: 1.3rem 1.5rem; background: var(--bg); margin-bottom: 1rem;
-    }
-    .pub-box.minor { border-left-color: var(--border2); }
-    .pub-title-text { font-size: 0.95rem; font-weight: 600; line-height: 1.5; margin-bottom: 0.4rem; }
-    .pub-authors { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
-    .pub-authors .me {
-      color: var(--text); font-weight: 500;
-      text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px;
-    }
-    .pub-venue { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-bottom: 0.8rem; }
-    .pub-note { font-size: 0.82rem; line-height: 1.65; margin-bottom: 0.9rem; max-width: 640px; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-    .badge-row:last-child { margin-bottom: 0; }
-    .badge {
-      font-size: 0.7rem; padding: 0.18rem 0.6rem; border-radius: 3px; border: 1px solid;
-      text-decoration: none; font-weight: 500;
-    }
-    a.badge:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
-    .b-blue  { color: var(--accent); border-color: #93c5fd; background: #eff6ff; }
-    .b-green { color: var(--green);  border-color: #6ee7b7; background: #f0fdf4; }
-    .b-amber { color: #92400e;       border-color: #fcd34d; background: #fffbeb; }
-    .b-gray  { color: var(--muted);  border-color: var(--border2); background: var(--surface); }
-    html[data-theme="dark"] .b-blue  { background: rgba(77,142,240,0.1); }
-    html[data-theme="dark"] .b-green { background: rgba(52,211,153,0.1); }
-    html[data-theme="dark"] .b-amber { background: rgba(252,211,77,0.08); color: #fcd34d; border-color: rgba(252,211,77,0.4); }
-
-    .pub-stats {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
-      padding-top: 0.8rem; border-top: 1px solid var(--border);
-    }
-    .stat { text-align: center; padding: 0.5rem 0.25rem; background: var(--surface); border-radius: 3px; border: 1px solid var(--border); }
-    .stat-val { font-size: 1rem; font-weight: 600; color: var(--accent); display: block; letter-spacing: -0.02em; }
-    .stat-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* ── Rows (experience, projects, education) ── */
-    .row {
-      display: grid; grid-template-columns: 1fr auto; gap: 1rem;
-      padding: 1.1rem 0; border-bottom: 1px solid var(--border); align-items: start;
-    }
-    .row:last-child { border-bottom: none; }
-    .row-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.15rem; }
-    .row-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.45rem; }
-    .row-date { font-size: 0.76rem; color: var(--muted); white-space: nowrap; padding-top: 0.15rem; text-align: right; }
-    .row-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.45rem; max-width: 640px; }
-    .row ul { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin: 0 0 0.45rem 1.1rem; max-width: 640px; }
-    .row ul li { margin-bottom: 0.15rem; }
-    .metric { font-size: 0.77rem; color: var(--green); font-weight: 500; margin-bottom: 0.5rem; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-    .sm-tag {
-      font-size: 0.7rem; padding: 0.18rem 0.55rem; border-radius: 3px;
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border2);
-    }
-    .gh-link {
-      display: inline-block; font-size: 0.74rem; padding: 0.3rem 0.75rem; margin: 0 0 0.3rem 0.3rem;
-      border: 1px solid var(--border2); border-radius: 3px; color: var(--muted);
-      white-space: nowrap; text-decoration: none; transition: border-color 0.15s, color 0.15s;
-    }
-    .gh-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .links-col { display: flex; flex-direction: column; align-items: flex-end; }
-    .private { font-size: 0.72rem; color: var(--muted); white-space: nowrap; font-style: italic; }
-
-    /* ── Skills ── */
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .skill-group h3 {
-      font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--muted); margin-bottom: 0.55rem;
-    }
-
-    footer { border-top: 1px solid var(--border); padding: 1.5rem 2rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
-
-    /* ── Reveal (only when JS runs, so content never stays hidden) ── */
-    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
-    .js .reveal.visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .js .reveal { opacity: 1; transform: none; transition: none; }
-    }
-
-    .aial { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.3em; }
-    .lab-link { white-space: nowrap; font-weight: 500; }
-    .link-chip .aial { width: 1.2em; height: 1.2em; margin-right: 0.1em; }
-    #theme-toggle {
-      background: none; border: 1px solid var(--border2); border-radius: 3px;
-      padding: 0.25rem 0.55rem; cursor: pointer; font-size: 0.9rem; color: var(--muted);
-      line-height: 1; transition: border-color 0.15s, color 0.15s; margin-left: 1rem;
-    }
-    #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-
-    body, nav, .pub-box, .stat, .link-chip, .sm-tag, .int-tag, .gh-link { transition: background 0.2s, border-color 0.2s, color 0.2s; }
-
-    @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .profile-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-      .pub-stats { grid-template-columns: repeat(2, 1fr); }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .row { grid-template-columns: 1fr; }
-      .row-date, .links-col { text-align: left; align-items: flex-start; }
-      .gh-link { margin: 0 0.3rem 0.3rem 0; }
-      .page, .nav-inner { padding-left: 1.2rem; padding-right: 1.2rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body data-title-zh="林庭毅 Tingyi Lin — 語音情緒辨識 · Mamba · 邊緣 AI">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到主要內容</span></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="aial-mark" viewBox="0 0 64 64">
     <!-- AIAL mark (NCUE AI Application Laboratory): triangle pulse = A, impulse = i -->
@@ -303,16 +66,17 @@
 
 <nav aria-label="Main">
   <div class="nav-inner">
-    <span class="nav-name">Tingyi Lin</span>
+    <span class="nav-name"><span class="en">Tingyi Lin</span><span class="zh">林庭毅</span></span>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#publications"><span class="en">Publications</span><span class="zh">論文</span></a></li>
+        <li><a href="#experience"><span class="en">Experience</span><span class="zh">經歷</span></a></li>
+        <li><a href="#projects"><span class="en">Projects</span><span class="zh">專案</span></a></li>
+        <li><a href="#education"><span class="en">Education</span><span class="zh">學歷</span></a></li>
+        <li><a href="#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
       </ul>
-      <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">☀️</button>
+      <button id="lang-toggle" type="button" aria-label="切換為中文" title="切換為中文">中文</button>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☀️</button>
     </div>
   </div>
 </nav>
@@ -326,28 +90,37 @@
       <div>
         <h1 class="profile-name">Tingyi Lin<span class="profile-name-zh" lang="zh-Hant">林庭毅</span></h1>
         <p class="profile-role">
-          M.S. Student · Electrical Engineering ·
-          <a class="lab-link" href="https://ncue-ee-aial.github.io/" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg>AI Application Laboratory (AIAL)</a>
-          · National Changhua University of Education, Taiwan
+          <span class="en">M.S. Student · Electrical Engineering ·</span><span class="zh">電機工程學系 碩士生 ·</span>
+          <a class="lab-link" href="https://ncue-ee-aial.github.io/" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg><span class="en">AI Application Laboratory (AIAL)</span><span class="zh">人工智慧應用實驗室（AIAL）</span></a>
+          <span class="en">· National Changhua University of Education, Taiwan</span><span class="zh">· 國立彰化師範大學</span>
         </p>
-        <p class="profile-bio">
+        <p class="profile-bio en">
           I am a second-year M.S. student advised by Prof. Wen-Ren Yang. My thesis treats emotion as a
           <strong>distribution</strong> rather than a single label: a bidirectional <strong>Mamba</strong> speech+text model
           that predicts a joint valence–arousal probability map. The first-author paper is
-          <strong>under review at Speech Communication</strong> (<a href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv:2609.05755</a>).
+          <strong>under review at Speech Communication</strong> (<a href="papers/emotion-as-a-distribution/">paper page</a> · <a href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv:2609.05755</a>).
           I care about rigorous evaluation — fixed splits, multiple seeds, confidence intervals.
           I also work on <strong>edge AI</strong> (NPU INT8 deployment, ongoing research), build LLM applications and AI agent tooling,
           and administer our lab's multi-user GPU server. My B.S. focused on signals, systems and communications.
         </p>
-        <p class="open-to">Open to ML / AI engineering internships now, and to 研發替代役 (R&amp;D alternative service) positions after graduating in September 2027.</p>
+        <p class="profile-bio zh" lang="zh-Hant">
+          我是彰化師範大學電機工程學系碩士二年級學生，指導教授為楊文然教授。我的碩士論文把情緒視為一個<strong>分布</strong>，而不是單一標籤：
+          以雙向 <strong>Mamba</strong> 融合語音與文字，預測效價–喚醒（Valence–Arousal）聯合機率分布。
+          第一作者論文<strong>審稿中（Speech Communication）</strong>（<a href="papers/emotion-as-a-distribution/">論文頁</a> · <a href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv:2609.05755</a>）。
+          我重視嚴謹的評估：固定資料切分、多個隨機種子、信賴區間。
+          我也投入<strong>邊緣 AI</strong>（NPU INT8 部署，研究進行中）、開發 LLM 應用與 AI 代理工具，並管理實驗室多人共用的 GPU 伺服器。
+          大學時專攻訊號、系統與通訊。
+        </p>
+        <p class="open-to"><span class="en">Open to ML / AI engineering internships now, and to 研發替代役 (R&amp;D alternative service) positions after graduating in September 2027.</span><span class="zh">目前尋求 ML／AI 工程實習；2027 年 9 月碩士畢業後，尋求研發替代役職缺。</span></p>
         <div class="profile-links">
           <a class="link-chip" href="mailto:brian104120@gmail.com">✉ brian104120@gmail.com</a>
-          <a class="link-chip" href="Tingyi_Lin_CV.pdf" target="_blank" rel="noopener">⤓ CV (PDF)</a>
+          <a class="link-chip en" href="Tingyi_Lin_CV.pdf" target="_blank" rel="noopener">⤓ CV (PDF)</a>
+          <a class="link-chip zh" href="Tingyi_Lin_CV_zh.pdf" target="_blank" rel="noopener">⤓ 中文履歷（PDF）</a>
           <a class="link-chip" href="https://github.com/brian10420" target="_blank" rel="noopener">⌥ GitHub</a>
           <a class="link-chip" href="https://scholar.google.com/citations?user=rAffM4EAAAAJ" target="_blank" rel="noopener">◎ Google Scholar</a>
           <a class="link-chip" href="https://orcid.org/0009-0001-2241-6221" target="_blank" rel="noopener">ⓘ ORCID</a>
           <a class="link-chip" href="https://www.linkedin.com/in/tingyi-lin-ncue/" target="_blank" rel="noopener">in LinkedIn</a>
-          <a class="link-chip" href="https://ncue-ee-aial.github.io/people/#brian-lin" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg>Lab profile</a>
+          <a class="link-chip" href="https://ncue-ee-aial.github.io/people/#brian-lin" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg><span class="en">Lab profile</span><span class="zh">實驗室個人頁</span></a>
         </div>
       </div>
     </div>
@@ -355,166 +128,234 @@
 
   <!-- News -->
   <section id="news" class="section reveal">
-    <div class="sec-head"><h2 class="sec-title">News</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title"><span class="en">News</span><span class="zh">近況</span></h2><div class="sec-line"></div></div>
     <div class="news-row">
-      <span class="news-date">Dec 2026</span>
-      <span>Two student teams I coached won <strong>first and second place</strong> in NCUE's AI project contest (<a href="https://ncue-ee-aial.github.io/news/2026-12-12-ai-course-contest/" target="_blank" rel="noopener">lab news</a>).</span>
+      <span class="news-date"><span class="en">Dec 2026</span><span class="zh">2026年12月</span></span>
+      <span class="en">Two student teams I coached won <strong>first and second place</strong> in NCUE's AI project contest (<a href="https://ncue-ee-aial.github.io/news/2026-12-12-ai-course-contest/" target="_blank" rel="noopener">lab news</a>).</span>
+      <span class="zh">我輔導的兩組學生在校內 AI 專題競賽拿下<strong>全校冠軍與亞軍</strong>（<a href="https://ncue-ee-aial.github.io/news/2026-12-12-ai-course-contest/" target="_blank" rel="noopener">實驗室新聞</a>）。</span>
     </div>
     <div class="news-row">
-      <span class="news-date">Sep 2026</span>
-      <span>First-author preprint <strong>“Emotion as a Distribution”</strong> on arXiv; under review at Speech Communication.</span>
+      <span class="news-date"><span class="en">Sep 2026</span><span class="zh">2026年9月</span></span>
+      <span class="en">First-author preprint <a href="papers/emotion-as-a-distribution/"><strong>“Emotion as a Distribution”</strong></a> on arXiv; under review at Speech Communication.</span>
+      <span class="zh">第一作者預印本<a href="papers/emotion-as-a-distribution/"><strong>〈Emotion as a Distribution〉</strong></a>上線 arXiv；Speech Communication 審稿中。</span>
     </div>
     <div class="news-row">
-      <span class="news-date">Sep 2026</span>
-      <span>Became administrator of the lab's multi-user GPU server, now being rebuilt as code.</span>
+      <span class="news-date"><span class="en">Sep 2026</span><span class="zh">2026年9月</span></span>
+      <span class="en">Became administrator of the lab's multi-user GPU server, now being rebuilt as code.</span>
+      <span class="zh">接任實驗室多人 GPU 伺服器管理員，正以程式碼化的方式重建。</span>
     </div>
     <div class="news-row">
-      <span class="news-date">Aug 2026</span>
-      <span>Started <strong>research-kernel</strong> (now <strong>research-master</strong>), an open-source multi-agent research framework for Claude Code.</span>
+      <span class="news-date"><span class="en">Aug 2026</span><span class="zh">2026年8月</span></span>
+      <span class="en">Started <strong>research-kernel</strong> (now <strong>research-master</strong>), an open-source multi-agent research framework for Claude Code.</span>
+      <span class="zh">開始開發 <strong>research-kernel</strong>（現名 <strong>research-master</strong>），一套 Claude Code 開源多代理研究框架。</span>
     </div>
     <div class="news-row">
-      <span class="news-date">Apr 2026</span>
-      <span>Co-authored preprint <strong>SignDATA</strong>, a data pipeline for sign language translation.</span>
+      <span class="news-date"><span class="en">Apr 2026</span><span class="zh">2026年4月</span></span>
+      <span class="en">Co-authored preprint <a href="papers/signdata/"><strong>SignDATA</strong></a>, a data pipeline for sign language translation.</span>
+      <span class="zh">共同作者預印本 <a href="papers/signdata/"><strong>SignDATA</strong></a>：手語翻譯的資料前處理管線。</span>
     </div>
     <div class="news-row">
-      <span class="news-date">Sep 2025</span>
-      <span>Started the M.S. program at NCUE and joined the MOE Intelligent Chip Course Program as a research assistant.</span>
+      <span class="news-date"><span class="en">Sep 2025</span><span class="zh">2025年9月</span></span>
+      <span class="en">Started the M.S. program at NCUE and joined the MOE Intelligent Chip Course Program as a research assistant.</span>
+      <span class="zh">進入彰師大電機所碩士班，並擔任教育部智慧晶片課程推廣計畫研究助理。</span>
     </div>
     <div class="news-row">
-      <span class="news-date">Jul 2025</span>
-      <span>Graduated B.S. in Electrical Engineering, NCUE.</span>
+      <span class="news-date"><span class="en">Jul 2025</span><span class="zh">2025年7月</span></span>
+      <span class="en">Graduated B.S. in Electrical Engineering, NCUE.</span>
+      <span class="zh">取得彰師大電機工程學系學士學位。</span>
     </div>
   </section>
 
   <!-- Research interests -->
   <section id="research" class="section reveal">
-    <div class="sec-head"><h2 class="sec-title">Research Interests</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Research Interests</span><span class="zh">研究興趣</span></h2><div class="sec-line"></div></div>
     <div class="interests">
-      <span class="int-tag">Speech Emotion Recognition</span>
-      <span class="int-tag">State Space Models (Mamba)</span>
-      <span class="int-tag">Multimodal Fusion (Speech + Text)</span>
-      <span class="int-tag">Speech &amp; Language Processing</span>
-      <span class="int-tag">LLM Applications &amp; Agents</span>
-      <span class="int-tag">Edge AI (NPU INT8)</span>
+      <span class="int-tag"><span class="en">Speech Emotion Recognition</span><span class="zh">語音情緒辨識</span></span>
+      <span class="int-tag"><span class="en">State Space Models (Mamba)</span><span class="zh">狀態空間模型（Mamba）</span></span>
+      <span class="int-tag"><span class="en">Multimodal Fusion (Speech + Text)</span><span class="zh">多模態融合（語音＋文字）</span></span>
+      <span class="int-tag"><span class="en">Speech &amp; Language Processing</span><span class="zh">語音與語言處理</span></span>
+      <span class="int-tag"><span class="en">LLM Applications &amp; Agents</span><span class="zh">LLM 應用與 AI 代理</span></span>
+      <span class="int-tag"><span class="en">Edge AI (NPU INT8)</span><span class="zh">邊緣 AI（NPU INT8）</span></span>
     </div>
   </section>
 
   <!-- Publications -->
   <section id="publications" class="section reveal">
-    <div class="sec-head"><h2 class="sec-title">Publications &amp; Preprints</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Publications &amp; Preprints</span><span class="zh">論文與預印本</span></h2><div class="sec-line"></div></div>
 
     <article class="pub-box">
-      <p class="pub-title-text">Emotion as a Distribution: Joint Valence–Arousal Probability Learning for Speaker-Independent Multimodal Emotion Recognition</p>
-      <p class="pub-authors"><span class="me">T. Lin</span>, W.-R. Yang, K. Chen</p>
-      <p class="pub-venue">Under review, Speech Communication · 2026</p>
-      <p class="pub-note">A bidirectional Mamba speech+text model with a joint 9×9 valence–arousal probability head (16.9M parameters),
-        evaluated speaker-independently on IEMOCAP (leave-one-session-out, 3 seeds) with a cross-corpus test on MSP-IMPROV.</p>
-      <div class="badge-row">
-        <span class="badge b-amber">Under review</span>
-        <span class="badge b-blue">First author</span>
-        <a class="badge b-gray" href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv ↗</a>
-        <a class="badge b-gray" href="https://github.com/brian10420/EchoMind-Mamba-VA-SER" target="_blank" rel="noopener">Code (MIT) ↗</a>
-        <a class="badge b-gray" href="https://doi.org/10.5281/zenodo.21904810" target="_blank" rel="noopener">Zenodo ↗</a>
+      <div class="pub-grid">
+        <div>
+          <p class="pub-title-text"><a href="papers/emotion-as-a-distribution/">Emotion as a Distribution: Joint Valence–Arousal Probability Learning for Speaker-Independent Multimodal Emotion Recognition</a></p>
+          <p class="pub-authors"><span class="me">T. Lin</span>, W.-R. Yang, K. Chen</p>
+          <p class="pub-venue"><span class="en">Under review, Speech Communication · 2026</span><span class="zh">審稿中，Speech Communication · 2026</span></p>
+          <p class="pub-note en">A bidirectional Mamba speech+text model with a joint 9×9 valence–arousal probability head (16.9M parameters),
+            evaluated speaker-independently on IEMOCAP (leave-one-session-out, 3 seeds) with a cross-corpus test on MSP-IMPROV.</p>
+          <p class="pub-note zh">雙向 Mamba 語音＋文字模型，加上 9×9 效價–喚醒聯合機率輸出頭（16.9M 參數）；
+            在 IEMOCAP 上做跨語者評估（leave-one-session-out，3 個隨機種子），並以 MSP-IMPROV 做跨語料庫測試。</p>
+          <div class="badge-row">
+            <a class="badge b-page" href="papers/emotion-as-a-distribution/"><span class="en">Paper page →</span><span class="zh">論文頁 →</span></a>
+            <span class="badge b-amber"><span class="en">Under review</span><span class="zh">審稿中</span></span>
+            <span class="badge b-blue"><span class="en">First author</span><span class="zh">第一作者</span></span>
+            <a class="badge b-gray" href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv ↗</a>
+            <a class="badge b-gray" href="https://github.com/brian10420/EchoMind-Mamba-VA-SER" target="_blank" rel="noopener"><span class="en">Code (MIT) ↗</span><span class="zh">程式碼（MIT）↗</span></a>
+            <a class="badge b-gray" href="https://doi.org/10.5281/zenodo.21904810" target="_blank" rel="noopener">Zenodo ↗</a>
+          </div>
+        </div>
+        <a class="pub-thumb" href="papers/emotion-as-a-distribution/" aria-hidden="true" tabindex="-1">
+          <img src="assets/fig/va-examples.webp" alt="" width="1099" height="995" loading="lazy">
+        </a>
       </div>
       <div class="pub-stats">
         <div class="stat"><span class="stat-val">73.0 ± 0.3%</span><span class="stat-lbl">UA (IEMOCAP)</span></div>
-        <div class="stat"><span class="stat-val">+3.0 pts</span><span class="stat-lbl">vs. Transformer*</span></div>
+        <div class="stat"><span class="stat-val">+3.0 pts</span><span class="stat-lbl"><span class="en">vs. Transformer*</span><span class="zh">vs. Transformer*</span></span></div>
         <div class="stat"><span class="stat-val">0.66 / 0.66</span><span class="stat-lbl">V / A CCC</span></div>
-        <div class="stat"><span class="stat-val">76.6%</span><span class="stat-lbl">w/ frozen WavLM</span></div>
+        <div class="stat"><span class="stat-val">76.6%</span><span class="stat-lbl"><span class="en">w/ frozen WavLM</span><span class="zh">凍結 WavLM</span></span></div>
       </div>
-      <p class="pub-authors" style="margin-top:0.6rem;font-size:0.74rem;">* Transformer fusion baseline at matched depth and width; 95% CI [1.0, 4.7].</p>
+      <p class="pub-authors" style="margin-top:0.6rem;font-size:0.74rem;"><span class="en">* Transformer fusion baseline at matched depth and width; 95% CI [1.0, 4.7].</span><span class="zh">* 相同深度與寬度的 Transformer 融合基線；95% 信賴區間 [1.0, 4.7]。</span></p>
     </article>
 
     <article class="pub-box minor">
-      <p class="pub-title-text">SignDATA: Data Pipeline for Sign Language Translation</p>
-      <p class="pub-authors">K. Chen, <span class="me">T. Lin</span></p>
-      <p class="pub-venue">Preprint · 2026</p>
-      <div class="badge-row">
-        <span class="badge b-gray">Preprint</span>
-        <a class="badge b-gray" href="https://arxiv.org/abs/2604.20357" target="_blank" rel="noopener">arXiv ↗</a>
+      <div class="pub-grid">
+        <div>
+          <p class="pub-title-text"><a href="papers/signdata/">SignDATA: Data Pipeline for Sign Language Translation</a></p>
+          <p class="pub-authors">K. Chen, <span class="me">T. Lin</span></p>
+          <p class="pub-venue"><span class="en">Preprint · 2026</span><span class="zh">預印本 · 2026</span></p>
+          <p class="pub-note en">A config-driven toolkit that turns heterogeneous sign-language video corpora into comparable, training-ready pose or video data.</p>
+          <p class="pub-note zh">以設定檔驅動的前處理工具，把格式各異的手語影片語料轉成可比較、可直接訓練的姿態或影片資料。</p>
+          <div class="badge-row">
+            <a class="badge b-page" href="papers/signdata/"><span class="en">Paper page →</span><span class="zh">論文頁 →</span></a>
+            <span class="badge b-gray"><span class="en">Preprint</span><span class="zh">預印本</span></span>
+            <a class="badge b-gray" href="https://arxiv.org/abs/2604.20357" target="_blank" rel="noopener">arXiv ↗</a>
+          </div>
+        </div>
+        <a class="pub-thumb" href="papers/signdata/" aria-hidden="true" tabindex="-1">
+          <img src="assets/fig/signdata-pipeline.webp" alt="" width="1600" height="452" loading="lazy">
+        </a>
       </div>
     </article>
 
     <article class="pub-box minor">
-      <p class="pub-title-text">Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition</p>
-      <p class="pub-authors">K.W. Chen, <span class="me">T.Y. Lin</span>, W.R. Yang, A. Kesarwani, R. Singh</p>
-      <p class="pub-venue">IET Conference Proceedings (ICETA 2024), pp. 11–12</p>
-      <div class="badge-row">
-        <span class="badge b-green">Published</span>
-        <span class="badge b-blue">ICETA 2024</span>
-        <a class="badge b-gray" href="https://doi.org/10.1049/icp.2024.4141" target="_blank" rel="noopener">DOI ↗</a>
-        <a class="badge b-gray" href="https://arxiv.org/abs/2601.06218" target="_blank" rel="noopener">arXiv ↗</a>
+      <div class="pub-grid">
+        <div>
+          <p class="pub-title-text"><a href="papers/two-step-authentication/">Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition</a></p>
+          <p class="pub-authors">K.W. Chen, <span class="me">T.Y. Lin</span>, W.R. Yang, A. Kesarwani, R. Singh</p>
+          <p class="pub-venue">IET Conference Proceedings (ICETA 2024), pp. 11–12</p>
+          <div class="badge-row">
+            <a class="badge b-page" href="papers/two-step-authentication/"><span class="en">Paper page →</span><span class="zh">論文頁 →</span></a>
+            <span class="badge b-green"><span class="en">Published</span><span class="zh">已發表</span></span>
+            <span class="badge b-blue">ICETA 2024</span>
+            <a class="badge b-gray" href="https://doi.org/10.1049/icp.2024.4141" target="_blank" rel="noopener">DOI ↗</a>
+            <a class="badge b-gray" href="https://arxiv.org/abs/2601.06218" target="_blank" rel="noopener">arXiv ↗</a>
+          </div>
+        </div>
+        <a class="pub-thumb" href="papers/two-step-authentication/" aria-hidden="true" tabindex="-1">
+          <img src="assets/fig/iceta-workflow.webp" alt="" width="1060" height="330" loading="lazy">
+        </a>
       </div>
       <div class="pub-stats">
-        <div class="stat"><span class="stat-val">95.1%</span><span class="stat-lbl">Face Acc.</span></div>
-        <div class="stat"><span class="stat-val">96.3%</span><span class="stat-lbl">Face F1</span></div>
-        <div class="stat"><span class="stat-val">98.9%</span><span class="stat-lbl">Voice Acc.</span></div>
-        <div class="stat"><span class="stat-val">3.46%</span><span class="stat-lbl">Voice EER</span></div>
+        <div class="stat"><span class="stat-val">95.1%</span><span class="stat-lbl"><span class="en">Face Acc.</span><span class="zh">人臉準確率</span></span></div>
+        <div class="stat"><span class="stat-val">96.3%</span><span class="stat-lbl"><span class="en">Face F1</span><span class="zh">人臉 F1</span></span></div>
+        <div class="stat"><span class="stat-val">98.9%</span><span class="stat-lbl"><span class="en">Voice Acc.</span><span class="zh">語者準確率</span></span></div>
+        <div class="stat"><span class="stat-val">3.46%</span><span class="stat-lbl"><span class="en">Voice EER</span><span class="zh">語者 EER</span></span></div>
       </div>
     </article>
   </section>
 
   <!-- Experience -->
   <section id="experience" class="section reveal">
-    <div class="sec-head"><h2 class="sec-title">Experience</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Experience</span><span class="zh">經歷</span></h2><div class="sec-line"></div></div>
 
     <div class="row">
       <div>
-        <p class="row-title">Research Assistant</p>
-        <p class="row-sub">MOE Intelligent Chip Course Program · EE Dept., NCUE</p>
-        <ul>
+        <p class="row-title"><span class="en">Research Assistant</span><span class="zh">研究助理</span></p>
+        <p class="row-sub"><span class="en">MOE Intelligent Chip Course Program · EE Dept., NCUE</span><span class="zh">教育部智慧晶片課程推廣計畫 · 彰師大電機工程學系</span></p>
+        <ul class="en">
           <li>Teaching assistant for AI courses, 3 semesters (graduate and undergraduate); built
             <a href="https://ncue-ee-2026-ai-class.vercel.app" target="_blank" rel="noopener">AI Explorer</a> (a React teaching site) plus 4 hands-on lab modules.</li>
           <li>NPU INT8 deployment on Grove Vision AI V2 (Himax WE2) — ongoing research; Arty A7-100 FPGA as a follow-up.</li>
           <li>Coached 6 student teams in NCUE's AI self-directed project contest (spring 2026); 4 reached the finals, and two took <strong>first and second place</strong> school-wide (<a href="https://ncue-ee-aial.github.io/news/2026-12-12-ai-course-contest/" target="_blank" rel="noopener">lab news</a>).</li>
         </ul>
+        <ul class="zh">
+          <li>三學期人工智慧課程助教（碩士班／大學部）；開發
+            <a href="https://ncue-ee-2026-ai-class.vercel.app" target="_blank" rel="noopener">AI Explorer</a> 互動教學網站（React）＋4 個實作單元。</li>
+          <li>Grove Vision AI V2（Himax WE2）NPU INT8 部署（研究進行中）；Arty A7-100 FPGA 為後續研究子項目。</li>
+          <li>輔導 6 組學生參加校內人工智慧自主學習專題競賽（2026 年春季），4 組進入決賽，並拿下<strong>全校冠軍與亞軍</strong>（<a href="https://ncue-ee-aial.github.io/news/2026-12-12-ai-course-contest/" target="_blank" rel="noopener">實驗室新聞</a>）。</li>
+        </ul>
       </div>
-      <p class="row-date">Sep 2025 – Present<br>appointed through Jul 2027</p>
+      <p class="row-date"><span class="en">Sep 2025 – Present<br>appointed through Jul 2027</span><span class="zh">2025年9月 – 迄今<br>聘期至 2027年7月</span></p>
     </div>
 
     <div class="row">
       <div>
-        <p class="row-title">Lab GPU Server Administrator</p>
-        <p class="row-sub">AI Application Laboratory (AIAL, E604), NCUE</p>
-        <ul>
+        <p class="row-title"><span class="en">Lab GPU Server Administrator</span><span class="zh">實驗室 GPU 伺服器管理員</span></p>
+        <p class="row-sub"><span class="en">AI Application Laboratory (AIAL, E604), NCUE</span><span class="zh">彰師大 人工智慧應用實驗室（AIAL，E604）</span></p>
+        <ul class="en">
           <li>Building the multi-user GPU server as code with Ansible (14 roles): Slurm scheduling, per-user LiteLLM keys;
             a clean VM rebuild passes 99 checks with 0 failures.</li>
         </ul>
+        <ul class="zh">
+          <li>以 Ansible（14 roles）把多人共用 GPU 伺服器程式碼化：Slurm 排程、每位使用者各自的 LiteLLM 金鑰；
+            乾淨 VM 重建通過 99 項檢查、0 失敗。</li>
+        </ul>
       </div>
-      <p class="row-date">Sep 2026 – Present</p>
+      <p class="row-date"><span class="en">Sep 2026 – Present</span><span class="zh">2026年9月 – 迄今</span></p>
     </div>
   </section>
 
   <!-- Projects -->
   <section id="projects" class="section reveal">
-    <div class="sec-head"><h2 class="sec-title">Projects</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Projects</span><span class="zh">專案</span></h2><div class="sec-line"></div></div>
 
     <div class="row">
       <div>
-        <p class="row-title">Echo Mind: Speech+Text Emotion Recognition <span style="font-weight:400;color:var(--muted)">(M.S. thesis)</span></p>
-        <p class="row-desc">Joint 9×9 valence–arousal probability head on a bidirectional Mamba model fusing speech and text.
+        <p class="row-title"><span class="en">Echo Mind: Speech+Text Emotion Recognition <span style="font-weight:400;color:var(--muted)">(M.S. thesis)</span></span><span class="zh">Echo Mind：語音＋文字情緒辨識 <span style="font-weight:400;color:var(--muted)">（碩士論文）</span></span></p>
+        <p class="row-desc en">Joint 9×9 valence–arousal probability head on a bidirectional Mamba model fusing speech and text.
           Speaker-independent evaluation on IEMOCAP with 3 seeds and confidence intervals; cross-corpus test on MSP-IMPROV;
           reproducible code released under MIT with a Zenodo archive.</p>
-        <p class="metric">UA 73.0 ± 0.3% · +3.0 pts over a Transformer baseline at matched depth/width · 16.9M params</p>
+        <p class="row-desc zh">在雙向 Mamba 語音＋文字融合模型上設計 9×9 效價–喚醒聯合機率輸出頭。
+          IEMOCAP 跨語者評估，3 個隨機種子並附信賴區間；MSP-IMPROV 跨語料庫測試；
+          可重現程式碼以 MIT 授權公開，並以 Zenodo 封存。</p>
+        <figure class="row-media">
+          <img src="assets/fig/echomind-overview.webp" width="1600" height="640" loading="lazy"
+               alt="Echo Mind overview: speech and text go through encoders into a Mamba backbone with cross-attention fusion, which feeds a 4-class head and a 9-by-9 joint valence-arousal probability head; per-class mean maps for angry, happy/excited, sad and neutral sit in their expected quadrants.">
+        </figure>
+        <p class="metric"><span class="en">UA 73.0 ± 0.3% · +3.0 pts over a Transformer baseline at matched depth/width · 16.9M params</span><span class="zh">UA 73.0 ± 0.3% · 相同深度／寬度下比 Transformer 基線高 3.0 個百分點 · 16.9M 參數</span></p>
         <div class="tag-row">
           <span class="sm-tag">Mamba</span><span class="sm-tag">WavLM</span><span class="sm-tag">PyTorch</span>
-          <span class="sm-tag">Multimodal Fusion</span>
+          <span class="sm-tag"><span class="en">Multimodal Fusion</span><span class="zh">多模態融合</span></span>
         </div>
       </div>
       <div class="links-col">
+        <a class="gh-link" href="papers/emotion-as-a-distribution/"><span class="en">Paper page</span><span class="zh">論文頁</span></a>
         <a class="gh-link" href="https://github.com/brian10420/EchoMind-Mamba-VA-SER" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="gh-link" href="https://arxiv.org/abs/2609.05755" target="_blank" rel="noopener">arXiv ↗</a>
-        <span class="row-date">Aug 2025 – Present</span>
+        <span class="row-date"><span class="en">Aug 2025 – Present</span><span class="zh">2025年8月 – 迄今</span></span>
       </div>
     </div>
 
     <div class="row">
       <div>
-        <p class="row-title">URDiary: Open-Source AI Diary Companion</p>
-        <p class="row-desc">Local-first desktop app and mobile PWA that works with Claude, OpenAI, Gemini, Grok or local LLMs, in Traditional
+        <p class="row-title"><span class="en">URDiary: Open-Source AI Diary Companion</span><span class="zh">URDiary：開源 AI 陪伴日記</span></p>
+        <p class="row-desc en">Local-first desktop app and mobile PWA that works with Claude, OpenAI, Gemini, Grok or local LLMs, in Traditional
           Chinese and English, with calendar and text-to-speech. Long-term memory uses SQLite FTS5/BM25 plus embedding search
           and a user-consent ledger.</p>
-        <p class="metric">1,000+ automated tests (pytest, Vitest)</p>
+        <p class="row-desc zh">本地優先的桌面版＋手機 PWA：可接 Claude、OpenAI、Gemini、Grok 或本地 LLM，中英雙語，含行事曆與 TTS 語音朗讀。
+          長期記憶採 SQLite FTS5/BM25＋向量檢索，並有使用者同意紀錄（memory ledger）。</p>
+        <div class="shots">
+          <figure>
+            <img class="en" src="assets/fig/urdiary-diary-detail-en.webp" width="992" height="1380" loading="lazy" alt="URDiary diary entry screen with a companion's note, filled with fictional demo data.">
+            <img class="zh" src="assets/fig/urdiary-diary-detail-zh.webp" width="992" height="1380" loading="lazy" alt="URDiary 日記頁面與陪伴者的留言（虛構示範資料）。">
+            <figcaption><span class="en">Diary entry</span><span class="zh">日記頁</span></figcaption>
+          </figure>
+          <figure>
+            <img class="en" src="assets/fig/urdiary-memory-ledger-en.webp" width="1228" height="1388" loading="lazy" alt="URDiary memory ledger: every memory the companion writes is listed with an Undo button, using fictional demo data.">
+            <img class="zh" src="assets/fig/urdiary-memory-ledger-zh.webp" width="1228" height="1388" loading="lazy" alt="URDiary 記憶紀錄：陪伴者寫入的每一筆記憶都列出並可復原（虛構示範資料）。">
+            <figcaption><span class="en">Memory ledger — every write can be undone</span><span class="zh">記憶紀錄：每一筆寫入都可復原</span></figcaption>
+          </figure>
+        </div>
+        <p class="fig-credit"><span class="en">Screens show fictional demo data.</span><span class="zh">畫面為虛構的示範資料。</span></p>
+        <p class="metric"><span class="en">1,000+ automated tests (pytest, Vitest)</span><span class="zh">1,000+ 項自動化測試（pytest、Vitest）</span></p>
         <div class="tag-row">
           <span class="sm-tag">FastAPI</span><span class="sm-tag">Electron</span><span class="sm-tag">SQLite</span>
           <span class="sm-tag">LLM APIs</span><span class="sm-tag">RAG</span>
@@ -522,135 +363,142 @@
       </div>
       <div class="links-col">
         <a class="gh-link" href="https://github.com/brian10420/URDiary" target="_blank" rel="noopener">GitHub ↗</a>
-        <span class="row-date">Feb 2025 – Present</span>
+        <span class="row-date"><span class="en">Feb 2025 – Present</span><span class="zh">2025年2月 – 迄今</span></span>
       </div>
     </div>
 
     <div class="row">
       <div>
-        <p class="row-title">research-master: Multi-Agent Research Framework</p>
-        <p class="row-desc">An AI research team for Claude Code that will not let you cherry-pick your own results: 14 roles —
+        <p class="row-title"><span class="en">research-master: Multi-Agent Research Framework</span><span class="zh">research-master：AI 研究代理團隊框架</span></p>
+        <p class="row-desc en">An AI research team for Claude Code that will not let you cherry-pick your own results: 14 roles —
           9 in-session skills and 5 isolated subagents, including a blind reviewer and a regression gate — bound by a short
           shared constitution. MIT-licensed; used in my own research. Formerly research-kernel.</p>
+        <p class="row-desc zh">給 Claude Code 用的 AI 研究團隊，設計目標是不讓研究者挑選對自己有利的結果：14 個角色——
+          9 個 session 內 skill 與 5 個隔離 subagent（含盲審、迴歸守門）——共同遵守一份簡短的憲章。MIT 授權；用於我自己的研究。原名 research-kernel。</p>
         <div class="tag-row">
           <span class="sm-tag">Claude Code</span><span class="sm-tag">AI Agents</span><span class="sm-tag">Python</span>
         </div>
       </div>
       <div class="links-col">
         <a class="gh-link" href="https://github.com/brian10420/Research-Master" target="_blank" rel="noopener">GitHub ↗</a>
-        <span class="row-date">Aug 2026 – Present</span>
+        <span class="row-date"><span class="en">Aug 2026 – Present</span><span class="zh">2026年8月 – 迄今</span></span>
       </div>
     </div>
 
     <div class="row">
       <div>
-        <p class="row-title">B.S. Capstone: Exam Invigilation &amp; Two-Factor Authentication</p>
-        <p class="row-desc">Swin-T-V2 person/hand/background segmentation with a lightweight ShuffleNet-V2 face-ID model, plus
-          voice + face two-factor authentication (published at ICETA 2024, second author).</p>
-        <p class="metric">Segmentation 92.74% pixel acc. · Face ID 98.6% · Speaker ID 98.9% (EER 3.46%)</p>
+        <p class="row-title"><span class="en">B.S. Capstone: Exam Invigilation &amp; Two-Factor Authentication</span><span class="zh">大學專題：考場監控與雙因子身分驗證</span></p>
+        <p class="row-desc en">Swin-T-V2 person/hand/background segmentation with a lightweight ShuffleNet-V2 face-ID model, plus
+          voice + face two-factor authentication (<a href="papers/two-step-authentication/">published at ICETA 2024</a>, second author).</p>
+        <p class="row-desc zh">Swin-T-V2 像素級語意分割（人／手／背景）＋ ShuffleNet-V2 輕量人臉身分識別，以及語音＋人臉雙因子身分驗證
+          （<a href="papers/two-step-authentication/">ICETA 2024 論文</a>，第二作者）。</p>
+        <p class="metric"><span class="en">Segmentation 92.74% pixel acc. · Face ID 98.6% · Speaker ID 98.9% (EER 3.46%)</span><span class="zh">語意分割像素準確率 92.74% · 人臉身分識別 98.6% · 語者辨識 98.9%（EER 3.46%）</span></p>
         <div class="tag-row">
-          <span class="sm-tag">Swin Transformer V2</span><span class="sm-tag">ShuffleNet V2</span><span class="sm-tag">Speaker Verification</span>
+          <span class="sm-tag">Swin Transformer V2</span><span class="sm-tag">ShuffleNet V2</span><span class="sm-tag"><span class="en">Speaker Verification</span><span class="zh">語者驗證</span></span>
         </div>
       </div>
       <div class="links-col">
-        <span class="row-date">Feb 2024 – Jan 2025</span>
+        <span class="row-date"><span class="en">Feb 2024 – Jan 2025</span><span class="zh">2024年2月 – 2025年1月</span></span>
       </div>
     </div>
 
     <div class="row">
       <div>
-        <p class="row-title">Hardware Crypto IPs on Zynq-7000 (PYNQ-Z2)</p>
-        <p class="row-desc">Wrote a DES core in Verilog and packaged it with OpenCores AES and GCD cores (VHDL) as AXI IPs in the
+        <p class="row-title"><span class="en">Hardware Crypto IPs on Zynq-7000 (PYNQ-Z2)</span><span class="zh">Zynq-7000 硬體加密 IP 整合（PYNQ-Z2）</span></p>
+        <p class="row-desc en">Wrote a DES core in Verilog and packaged it with OpenCores AES and GCD cores (VHDL) as AXI IPs in the
           Zynq programmable logic; FreeRTOS three-task test app; PetaLinux kernel-module driver (ioctl) and device tree to drive
           the IPs from user space.</p>
+        <p class="row-desc zh">以 Verilog 自行實作 DES 核心，連同 OpenCores 的 AES／GCD 核心（VHDL）包成 AXI IP，整合進 Zynq 可程式邏輯；
+          FreeRTOS 三任務測試程式；PetaLinux 核心模組驅動（ioctl）與 device tree，讓使用者空間程式驅動這些硬體 IP。</p>
         <div class="tag-row">
           <span class="sm-tag">Verilog / VHDL</span><span class="sm-tag">Vivado / Vitis</span>
           <span class="sm-tag">FreeRTOS</span><span class="sm-tag">PetaLinux</span>
         </div>
       </div>
       <div class="links-col">
-        <span class="row-date">Feb – Jun 2025</span>
+        <span class="row-date"><span class="en">Feb – Jun 2025</span><span class="zh">2025年2月 – 6月</span></span>
       </div>
     </div>
 
     <div class="row">
       <div>
         <p class="row-title">Google QUEST Q&amp;A Labeling Ensemble</p>
-        <p class="row-desc">Length-adaptive RoBERTa / DeBERTa / Mamba-1.4B ensemble with Optuna-weighted stacking.</p>
-        <p class="metric">Out-of-fold Spearman 0.488</p>
+        <p class="row-desc en">Length-adaptive RoBERTa / DeBERTa / Mamba-1.4B ensemble with Optuna-weighted stacking.</p>
+        <p class="row-desc zh">長度自適應的 RoBERTa／DeBERTa／Mamba-1.4B 集成，以 Optuna 加權 stacking。</p>
+        <p class="metric"><span class="en">Out-of-fold Spearman 0.488</span><span class="zh">Out-of-fold Spearman 0.488</span></p>
         <div class="tag-row">
           <span class="sm-tag">RoBERTa</span><span class="sm-tag">DeBERTa</span><span class="sm-tag">Mamba</span><span class="sm-tag">Optuna</span>
         </div>
       </div>
       <div class="links-col">
         <a class="gh-link" href="https://github.com/brian10420/Google-Quest-QA-Ensemble" target="_blank" rel="noopener">GitHub ↗</a>
-        <span class="row-date">Dec 2025 – Jan 2026</span>
+        <span class="row-date"><span class="en">Dec 2025 – Jan 2026</span><span class="zh">2025年12月 – 2026年1月</span></span>
       </div>
     </div>
   </section>
 
   <!-- Education -->
   <section id="education" class="section reveal">
-    <div class="sec-head"><h2 class="sec-title">Education</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Education</span><span class="zh">學歷</span></h2><div class="sec-line"></div></div>
     <div class="row">
       <div>
-        <p class="row-title">M.S., Electrical Engineering</p>
-        <p class="row-sub">National Changhua University of Education · Average 94.8/100 · Advisor: Prof. Wen-Ren Yang</p>
+        <p class="row-title"><span class="en">M.S., Electrical Engineering</span><span class="zh">電機工程學系 碩士</span></p>
+        <p class="row-sub"><span class="en">National Changhua University of Education · Average 94.8/100 · Advisor: Prof. Wen-Ren Yang</span><span class="zh">國立彰化師範大學 · 學業平均 94.8/100 · 指導教授：楊文然</span></p>
       </div>
-      <p class="row-date">Sep 2025 – Sep 2027 (expected)</p>
+      <p class="row-date"><span class="en">Sep 2025 – Sep 2027 (expected)</span><span class="zh">2025年9月 – 2027年9月（預計）</span></p>
     </div>
     <div class="row">
       <div>
-        <p class="row-title">B.S., Electrical Engineering</p>
-        <p class="row-sub">National Changhua University of Education · GPA 3.5/4.0 · final-year semester averages 90.1 and 96.0/100</p>
+        <p class="row-title"><span class="en">B.S., Electrical Engineering</span><span class="zh">電機工程學系 學士</span></p>
+        <p class="row-sub"><span class="en">National Changhua University of Education · GPA 3.5/4.0 · final-year semester averages 90.1 and 96.0/100</span><span class="zh">國立彰化師範大學 · GPA 3.5/4.0 · 大四兩學期平均 90.1、96.0</span></p>
       </div>
-      <p class="row-date">Sep 2021 – Jul 2025</p>
+      <p class="row-date"><span class="en">Sep 2021 – Jul 2025</span><span class="zh">2021年9月 – 2025年7月</span></p>
     </div>
   </section>
 
   <!-- Skills -->
   <section id="skills" class="section reveal">
-    <div class="sec-head"><h2 class="sec-title">Technical Skills</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Technical Skills</span><span class="zh">技術能力</span></h2><div class="sec-line"></div></div>
     <div class="skills-grid">
       <div class="skill-group">
         <h3>ML / DL</h3>
         <div class="tag-row">
           <span class="sm-tag">PyTorch</span><span class="sm-tag">Mamba (mamba-ssm)</span><span class="sm-tag">HuggingFace</span>
-          <span class="sm-tag">WavLM</span><span class="sm-tag">Multimodal Fusion</span><span class="sm-tag">Optuna</span>
+          <span class="sm-tag">WavLM</span><span class="sm-tag"><span class="en">Multimodal Fusion</span><span class="zh">多模態融合</span></span><span class="sm-tag">Optuna</span>
         </div>
       </div>
       <div class="skill-group">
-        <h3>LLM Apps &amp; Agents</h3>
+        <h3><span class="en">LLM Apps &amp; Agents</span><span class="zh">LLM 應用與代理</span></h3>
         <div class="tag-row">
           <span class="sm-tag">Claude / OpenAI / Gemini APIs</span><span class="sm-tag">llama.cpp</span>
-          <span class="sm-tag">RAG (BM25 + embeddings)</span><span class="sm-tag">Claude Code agents</span>
+          <span class="sm-tag"><span class="en">RAG (BM25 + embeddings)</span><span class="zh">RAG（BM25＋向量）</span></span><span class="sm-tag"><span class="en">Claude Code agents</span><span class="zh">Claude Code 代理</span></span>
         </div>
       </div>
       <div class="skill-group">
-        <h3>Edge AI &amp; Embedded</h3>
+        <h3><span class="en">Edge AI &amp; Embedded</span><span class="zh">邊緣 AI 與嵌入式</span></h3>
         <div class="tag-row">
-          <span class="sm-tag">INT8 quantization</span><span class="sm-tag">Arm Ethos-U55 / Vela</span>
+          <span class="sm-tag"><span class="en">INT8 quantization</span><span class="zh">INT8 量化</span></span><span class="sm-tag">Arm Ethos-U55 / Vela</span>
           <span class="sm-tag">Zynq / Artix-7 FPGA</span><span class="sm-tag">FreeRTOS</span><span class="sm-tag">PetaLinux</span>
         </div>
       </div>
       <div class="skill-group">
-        <h3>Programming</h3>
+        <h3><span class="en">Programming</span><span class="zh">程式語言</span></h3>
         <div class="tag-row">
           <span class="sm-tag">Python</span><span class="sm-tag">C / C++</span><span class="sm-tag">JavaScript</span>
           <span class="sm-tag">MATLAB</span><span class="sm-tag">Verilog / VHDL</span>
         </div>
       </div>
       <div class="skill-group">
-        <h3>Systems</h3>
+        <h3><span class="en">Systems</span><span class="zh">系統與工具</span></h3>
         <div class="tag-row">
           <span class="sm-tag">Linux</span><span class="sm-tag">Slurm</span><span class="sm-tag">Ansible</span>
           <span class="sm-tag">Docker / Apptainer</span><span class="sm-tag">FastAPI</span><span class="sm-tag">Git</span>
         </div>
       </div>
       <div class="skill-group">
-        <h3>Languages</h3>
+        <h3><span class="en">Languages</span><span class="zh">語言</span></h3>
         <div class="tag-row">
-          <span class="sm-tag">Mandarin (native)</span><span class="sm-tag">English (professional working)</span>
+          <span class="sm-tag"><span class="en">Mandarin (native)</span><span class="zh">中文（母語）</span></span><span class="sm-tag"><span class="en">English (professional working)</span><span class="zh">英語（專業工作水準）</span></span>
         </div>
       </div>
     </div>
@@ -658,50 +506,29 @@
 
   <!-- Contact -->
   <section id="contact" class="section reveal">
-    <div class="sec-head"><h2 class="sec-title">Contact</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Contact</span><span class="zh">聯絡</span></h2><div class="sec-line"></div></div>
     <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1rem;">
-      Open to research collaborations, ML / AI engineering internships, and 研發替代役 (R&amp;D alternative service) roles from late 2027.
+      <span class="en">Open to research collaborations, ML / AI engineering internships, and 研發替代役 (R&amp;D alternative service) roles from late 2027.</span>
+      <span class="zh">歡迎研究合作、ML／AI 工程實習，以及 2027 年 9 月畢業後的研發替代役職缺洽詢。</span>
     </p>
     <div class="profile-links">
       <a class="link-chip" href="mailto:brian104120@gmail.com">✉ brian104120@gmail.com</a>
-      <a class="link-chip" href="Tingyi_Lin_CV.pdf" target="_blank" rel="noopener">⤓ CV (PDF)</a>
+      <a class="link-chip en" href="Tingyi_Lin_CV.pdf" target="_blank" rel="noopener">⤓ CV (PDF)</a>
+      <a class="link-chip zh" href="Tingyi_Lin_CV_zh.pdf" target="_blank" rel="noopener">⤓ 中文履歷（PDF）</a>
       <a class="link-chip" href="https://github.com/brian10420" target="_blank" rel="noopener">⌥ GitHub</a>
       <a class="link-chip" href="https://orcid.org/0009-0001-2241-6221" target="_blank" rel="noopener">ⓘ ORCID</a>
       <a class="link-chip" href="https://www.linkedin.com/in/tingyi-lin-ncue/" target="_blank" rel="noopener">in LinkedIn</a>
-      <a class="link-chip" href="https://ncue-ee-aial.github.io/" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg>AI Application Laboratory</a>
+      <a class="link-chip" href="https://ncue-ee-aial.github.io/" target="_blank" rel="noopener"><svg class="aial" aria-hidden="true" focusable="false"><use href="#aial-mark"/></svg><span class="en">AI Application Laboratory</span><span class="zh">人工智慧應用實驗室</span></a>
     </div>
   </section>
 
 </main>
 
 <footer>
-  Tingyi Lin (林庭毅) · NCUE Electrical Engineering · Updated December 2026
+  <span class="en">Tingyi Lin (林庭毅) · NCUE Electrical Engineering · Updated December 2026</span>
+  <span class="zh">林庭毅 Tingyi Lin · 彰師大電機工程學系 · 2026 年 12 月更新</span>
 </footer>
 
-<script>
-  // Scroll reveal
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }),
-      { threshold: 0.07 }
-    );
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-  }
-
-  // Dark mode toggle
-  const btn = document.getElementById('theme-toggle');
-  const root = document.documentElement;
-  const sync = () => { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️'; };
-  sync();
-  btn.addEventListener('click', () => {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    if (dark) { root.removeAttribute('data-theme'); localStorage.setItem('theme', 'light'); }
-    else { root.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); }
-    sync();
-  });
-</script>
-
+<script src="assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition — Tingyi Lin</title>
+  <meta name="description" content="A low-cost two-step login that identifies a user by face and then verifies the voice against that one user. ICETA 2024, IET Conference Proceedings, pp. 11–12, doi:10.1049/icp.2024.4141.">
+  <meta name="author" content="Tingyi Lin">
+  <link rel="canonical" href="https://brian10420.github.io/papers/two-step-authentication/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition">
+  <meta property="og:description" content="Face identification, then voice verification against that user. ICETA 2024 (IET Conference Proceedings).">
+  <meta property="og:url" content="https://brian10420.github.io/papers/two-step-authentication/">
+  <meta property="og:image" content="https://brian10420.github.io/assets/fig/iceta-workflow.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a56db'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3ETL%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition",
+    "author": [
+      {"@type": "Person", "name": "Kuan Wei Chen"},
+      {"@type": "Person", "name": "Ting Yi Lin", "alternateName": "Tingyi Lin", "url": "https://brian10420.github.io/"},
+      {"@type": "Person", "name": "Wen Ren Yang"},
+      {"@type": "Person", "name": "Aryan Kesarwani"},
+      {"@type": "Person", "name": "Riya Singh"}
+    ],
+    "datePublished": "2024",
+    "isPartOf": "IET Conference Proceedings (ICETA 2024)",
+    "pagination": "11-12",
+    "sameAs": ["https://doi.org/10.1049/icp.2024.4141", "https://arxiv.org/abs/2601.06218"]
+  }
+  </script>
+  <script>
+    (function () {
+      var d = document.documentElement, t, l, p;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.setAttribute('data-theme', 'dark');
+      p = new URLSearchParams(location.search).get('lang');
+      if (p === 'zh' || p === 'en') l = p;
+      if (l !== 'zh' && l !== 'en') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+      d.setAttribute('data-lang', l); d.lang = l === 'zh' ? 'zh-Hant' : 'en';
+      d.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-title-zh="兩步驟驗證：語音＋人臉多重生物特徵系統（ICETA 2024）— 林庭毅">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到主要內容</span></a>
+
+<nav aria-label="Main">
+  <div class="nav-inner">
+    <span class="nav-name"><a href="../../"><span class="en">← Tingyi Lin</span><span class="zh">← 林庭毅</span></a></span>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="../../#publications"><span class="en">All publications</span><span class="zh">所有論文</span></a></li>
+      </ul>
+      <button id="lang-toggle" type="button" aria-label="切換為中文" title="切換為中文">中文</button>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="page">
+  <p class="crumb"><a href="../../#publications"><span class="en">Publications</span><span class="zh">論文</span></a> / <span class="en">Conference paper</span><span class="zh">研討會論文</span></p>
+
+  <header class="paper-head">
+    <h1 class="paper-title">Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition</h1>
+    <p class="paper-title-zh zh">兩步驟驗證：結合語音與人臉辨識的多重生物特徵系統</p>
+    <p class="paper-authors">Kuan Wei Chen, <span class="me">Ting Yi Lin</span>, Wen Ren Yang, Aryan Kesarwani, Riya Singh</p>
+    <p class="paper-affil"><span class="en">EE, National Changhua University of Education (Chen, Lin, Yang) · Apex Institute of Technology, Chandigarh University (Kesarwani, Singh). “Ting Yi Lin” is the published form of my name, Tingyi Lin.</span><span class="zh">彰化師範大學電機工程學系（Chen、林庭毅、楊文然）· 印度 Chandigarh University Apex Institute of Technology（Kesarwani、Singh）。論文上的「Ting Yi Lin」即林庭毅（Tingyi Lin）。</span></p>
+    <p class="paper-venue">IET Conference Proceedings (ICETA 2024), pp. 11–12</p>
+    <div class="badge-row">
+      <span class="badge b-green"><span class="en">Published</span><span class="zh">已發表</span></span>
+      <span class="badge b-blue"><span class="en">Second author</span><span class="zh">第二作者</span></span>
+      <a class="badge b-gray" href="https://doi.org/10.1049/icp.2024.4141" target="_blank" rel="noopener">DOI 10.1049/icp.2024.4141 ↗</a>
+      <a class="badge b-gray" href="https://arxiv.org/abs/2601.06218" target="_blank" rel="noopener"><span class="en">arXiv copy ↗</span><span class="zh">arXiv 版本 ↗</span></a>
+    </div>
+  </header>
+
+  <section class="section">
+    <figure class="fig">
+      <img src="../../assets/fig/iceta-workflow.webp" width="1060" height="330"
+           alt="System workflow: login, image capture, face recognition; if a face matches, the matched user's voice is selected and compared with a new audio recording; similarity above a threshold passes, otherwise access is denied.">
+      <figcaption><span class="en">System workflow. Face recognition first picks out who is at the device; the voice step then only checks the recording against that one user's voice.</span><span class="zh">系統流程。先以人臉辨識找出是誰在裝置前，語音步驟只需把錄音與這一位使用者的聲音比對。</span></figcaption>
+    </figure>
+    <p class="fig-credit"><span class="en">Figure: Fig. 1 of the arXiv copy (arXiv:2601.06218). The published version appears in IET Conference Proceedings.</span><span class="zh">圖片取自 arXiv 版本（arXiv:2601.06218）的 Fig. 1；正式版刊於 IET Conference Proceedings。</span></p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">In one paragraph</span><span class="zh">一段話說明</span></h2><div class="sec-line"></div></div>
+    <div class="prose">
+      <p class="en">A low-cost two-factor login for a small group that needs only the built-in camera and microphone of a laptop or phone.
+        Face recognition runs first and identifies the person; voice recognition then verifies the recording against that
+        one enrolled user, so the second step is a verification rather than a search. The face model is based on VGG-16 and was
+        trained on photos of five people, augmented to 924 images and cropped with MTCNN. The voice model is a residual CNN
+        with a 512-dimensional triplet-loss embedding, trained on LibriSpeech train-other-360 (921 speakers) and validated on
+        test-clean (40 speakers). This was part of my B.S. capstone.</p>
+      <p class="zh">為小團體設計的低成本雙因子登入，只需要筆電或手機內建的鏡頭與麥克風。先跑人臉辨識，找出是誰；
+        接著語音辨識只需把錄音與這一位已註冊使用者比對——第二步從「搜尋」變成「驗證」。
+        人臉模型以 VGG-16 為基礎，訓練資料為五個人的照片，經資料增強擴充到 924 張，並以 MTCNN 裁切臉部。
+        語音模型是殘差 CNN，輸出 512 維的 triplet-loss 嵌入，以 LibriSpeech train-other-360（921 位語者）訓練、test-clean（40 位語者）驗證。
+        這是我大學專題的一部分。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Results</span><span class="zh">結果</span></h2><div class="sec-line"></div></div>
+    <div class="pub-stats wide">
+      <div class="stat"><span class="stat-val">95.1%</span><span class="stat-lbl"><span class="en">Face accuracy</span><span class="zh">人臉準確率</span></span></div>
+      <div class="stat"><span class="stat-val">96.3%</span><span class="stat-lbl"><span class="en">Face F1</span><span class="zh">人臉 F1</span></span></div>
+      <div class="stat"><span class="stat-val">98.9%</span><span class="stat-lbl"><span class="en">Voice accuracy</span><span class="zh">語者準確率</span></span></div>
+      <div class="stat"><span class="stat-val">3.46%</span><span class="stat-lbl"><span class="en">Voice EER</span><span class="zh">語者 EER</span></span></div>
+    </div>
+    <p class="note-box"><span class="en">Numbers as reported in the paper (Tables 2 and 3). The face set is small (five people), so the face figures describe this group, not a general benchmark.</span><span class="zh">數字取自論文 Table 2、3。人臉資料只有五個人，因此人臉數字描述的是這個小團體，而不是通用基準。</span></p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2 class="sec-title"><span class="en">Cite</span><span class="zh">引用</span></h2><div class="sec-line"></div></div>
+    <button class="copy-btn" type="button" data-target="bib"><span class="en">Copy BibTeX</span><span class="zh">複製 BibTeX</span></button>
+<pre class="bib" id="bib">@inproceedings{chen2024twostep,
+  title     = {Two-Step Authentication: Multi-Biometric System Using Voice and Facial Recognition},
+  author    = {Chen, Kuan Wei and Lin, Ting Yi and Yang, Wen Ren and Kesarwani, Aryan and Singh, Riya},
+  booktitle = {IET Conference Proceedings (ICETA 2024)},
+  pages     = {11--12},
+  year      = {2024},
+  doi       = {10.1049/icp.2024.4141}
+}</pre>
+  </section>
+</main>
+
+<footer>
+  <a href="../../"><span class="en">Tingyi Lin (林庭毅)</span><span class="zh">林庭毅 Tingyi Lin</span></a> ·
+  <span class="en">NCUE Electrical Engineering · Updated December 2026</span><span class="zh">彰師大電機工程學系 · 2026 年 12 月更新</span>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>
